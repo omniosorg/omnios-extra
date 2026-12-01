@@ -168,6 +168,7 @@
 | ooce/multimedia/rav1e		| 0.8.0		| https://github.com/xiph/rav1e/releases | [omniosorg](https://github.com/omniosorg)
 | ooce/multimedia/x264		| 20210613	| https://code.videolan.org/videolan/x264/-/tree/stable https://www.videolan.org/developers/x264.html | [omniosorg](https://github.com/omniosorg)
 | ooce/multimedia/x265		| 3.4		| https://github.com/videolan/x265/tags https://bitbucket.org/multicoreware/x265_git/wiki/Home | [omniosorg](https://github.com/omniosorg)
+| ooce/network/389-ds-base		| 3.3.1	| https://github.com/389ds/389-ds-base/releases | [omniosorg](https://github.com/omniosorg)
 | ooce/network/bind-920		| 9.20.31	| https://ftp.isc.org/isc/bind9/ https://www.isc.org/downloads/ | [omniosorg](https://github.com/omniosorg)
 | ooce/network/bwm-ng		| 0.6.3		| https://github.com/vgropp/bwm-ng/releases | [omniosorg](https://github.com/omniosorg)
 | ooce/network/cyrus-imapd	| 3.12.5	| https://github.com/cyrusimap/cyrus-imapd/releases | [omniosorg](https://github.com/omniosorg)
