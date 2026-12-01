@@ -138,6 +138,7 @@ extra.omnios ooce/library/apr
 extra.omnios ooce/library/apr-util
 extra.omnios ooce/library/bdw-gc
 extra.omnios ooce/library/cairo
+extra.omnios ooce/library/cracklib
 extra.omnios ooce/library/fcgi2
 extra.omnios ooce/library/fontconfig
 extra.omnios ooce/library/freetype2
