@@ -32,6 +32,7 @@
 | extra		| 55	| nsd
 | extra		| 56	| dnsmasq
 | extra		| 57	| dnscrypt
+| extra		| 58	| stalwart
 | illumos	| 60	| xvm
 | extra		| 64	| redis
 | extra		| 66	| vaultwarden
@@ -101,6 +102,7 @@
 | extra		| 55	| nsd
 | extra		| 56	| dnsmasq
 | extra		| 57	| dnscrypt
+| extra		| 58	| stalwart
 | illumos	| 60	| xvm
 | extra		| 64	| redis
 | illumos	| 65	| netadm
