@@ -1,0 +1,33 @@
+diff -wpruN '--exclude=*.orig' a~/src/backend/distributed/commands/serialize_distributed_ddls.c a/src/backend/distributed/commands/serialize_distributed_ddls.c
+--- a~/src/backend/distributed/commands/serialize_distributed_ddls.c	1970-01-01 00:00:00
++++ a/src/backend/distributed/commands/serialize_distributed_ddls.c	1970-01-01 00:00:00
+@@ -259,7 +259,7 @@ AcquireCitusAdvisoryObjectClassLockCheck
+ 				aclcheck_error(ACLCHECK_NOT_OWNER, OBJECT_DATABASE,
+ 							   get_database_name(oid));
+ 			}
+-			else if (!OidIsValid(oid) && !have_createdb_privilege())
++			else if (!OidIsValid(oid) && !citus_have_createdb_privilege())
+ 			{
+ 				ereport(ERROR,
+ 						(errcode(ERRCODE_INSUFFICIENT_PRIVILEGE),
+diff -wpruN '--exclude=*.orig' a~/src/include/pg_version_compat.h a/src/include/pg_version_compat.h
+--- a~/src/include/pg_version_compat.h	1970-01-01 00:00:00
++++ a/src/include/pg_version_compat.h	1970-01-01 00:00:00
+@@ -496,7 +496,7 @@ get_guc_variables_compat(int *gucCount)
+ 
+ #define pgstat_fetch_stat_local_beentry(a) pgstat_get_local_beentry_by_index(a)
+ 
+-#define have_createdb_privilege() have_createdb_privilege()
++#define citus_have_createdb_privilege() have_createdb_privilege()
+ 
+ #else
+ 
+@@ -601,7 +601,7 @@ object_aclcheck(Oid classid, Oid objecti
+ 
+ 
+ static inline bool
+-have_createdb_privilege(void)
++citus_have_createdb_privilege(void)
+ {
+ 	bool result = false;
+ 	HeapTuple utup;
