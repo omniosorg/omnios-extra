@@ -75,6 +75,7 @@
 | ooce/developer/freepascal	| 3.2.4		| https://sourceforge.net/projects/freepascal/files/Source/ https://www.freepascal.org/ | [omniosorg](https://github.com/omniosorg)
 | ooce/developer/gdb		| 16.3		| https://ftp.gnu.org/gnu/gdb/ | [omniosorg](https://github.com/omniosorg)
 | ooce/developer/git-absorb	| 0.8.0		| https://github.com/tummychow/git-absorb/releases| [omniosorg](https://github.com/omniosorg)
+| ooce/developer/git-lfs	| 3.8.1		| https://github.com/git-lfs/git-lfs/releases | [omniosorg](https://github.com/omniosorg)
 | ooce/developer/go-126		| 1.26.12	| https://golang.org/dl/ | [omniosorg](https://github.com/omniosorg)
 | ooce/developer/go-127		| 1.27.5	| https://golang.org/dl/ | [omniosorg](https://github.com/omniosorg)
 | ooce/developer/gperf		| 3.1		| https://ftp.gnu.org/pub/gnu/gperf/ | [omniosorg](https://github.com/omniosorg)
