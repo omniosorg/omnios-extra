@@ -31,7 +31,9 @@ extra.omnios ooce/editor/joe
 extra.omnios ooce/emulator/qemu
 extra.omnios ooce/file/tree
 extra.omnios ooce/fonts/liberation
+extra.omnios ooce/library/abseil
 extra.omnios ooce/library/apr
+extra.omnios ooce/library/boost
 extra.omnios ooce/library/cairo
 extra.omnios ooce/library/fontconfig
 extra.omnios ooce/library/freetype2
