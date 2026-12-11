@@ -23,17 +23,22 @@ SUMMARY="protobuf"
 DESC="Google's language-neutral, platform-neutral, extensible mechanism "
 DESC+="for serializing structured data"
 
+BUILD_DEPENDS_IPS="ooce/library/abseil"
+RUN_DEPENDS_IPS="ooce/library/abseil"
+
 forgo_isaexec
 
 CONFIGURE_OPTS="
     -DCMAKE_BUILD_TYPE=Release
+    -DCMAKE_CXX_STANDARD=17
+    -DCMAKE_PREFIX_PATH=$PREFIX
     -DCMAKE_INSTALL_PREFIX=$PREFIX
     -DCMAKE_POSITION_INDEPENDENT_CODE=ON
     -Dprotobuf_BUILD_TESTS=OFF
-    -Dprotobuf_FORCE_FETCH_DEPENDENCIES=ON
+    -Dprotobuf_LOCAL_DEPENDENCIES_ONLY=ON
 "
 
-pre_configure() {
+pre_build() {
     typeset arch=$1
 
     CONFIGURE_OPTS[$arch]="
@@ -41,15 +46,10 @@ pre_configure() {
         -DZLIB_INCLUDE_DIR=${SYSROOT[$arch]}/usr/include
         -DZLIB_LIBRARY_RELEASE=${SYSROOT[$arch]}/usr/${LIBDIRS[$arch]}/libz.so
     "
-}
 
-pre_make() {
-    typeset arch=$1
-
-    save_builddir
-    set_builddir "$BUILDDIR/_deps/absl-src"
-    patch_source patches-abseil
-    restore_builddir
+    [ "$arch" = amd64 ] &&
+        CONFIGURE_OPTS[$arch]+=" -DCMAKE_LIBRARY_ARCHITECTURE=$arch"
+    true
 }
 
 CXXFLAGS[aarch64]+=" -mtls-dialect=trad"
@@ -60,6 +60,7 @@ append_builddir $PROG
 prep_build cmake+ninja
 patch_source
 build -noctf    # C++
+strip_install
 make_package
 clean_up
 

@@ -75,7 +75,7 @@ ooce/network/tcpdump
 ooce/system/top
 ooce/library/apr
 ooce/util/rlwrap
-ooce/developer/protobuf
+ooce/library/abseil
 ooce/library/libdwarf
 ooce/library/libmcrypt
 ooce/network/sic
@@ -103,6 +103,7 @@ ooce/audio/opus
 ooce/audio/lame
 ooce/network/bind-common
 ooce/library/libraw
+ooce/library/boost
 ###############################################################################
 .SYSROOT
 ooce/audio/flac
@@ -117,9 +118,8 @@ ooce/security/minisign
 ooce/application/links
 ooce/database/mariadb-114
 ooce/developer/cmake
-ooce/network/mosh
+ooce/developer/protobuf
 ooce/util/xmlto
-ooce/developer/protobuf-c
 ooce/library/libavif
 ooce/network/mtr
 ooce/database/postgresql-18 -f libsandheaders
@@ -132,7 +132,8 @@ ooce/library/gnutls
 ooce/application/mc
 ooce/library/cairo
 ooce/library/security/libsasl2
-ooce/network/nsd
+ooce/network/mosh
+ooce/developer/protobuf-c
 ooce/database/postgresql-18
 ###############################################################################
 .SYSROOT
@@ -144,6 +145,7 @@ ooce/network/znc
 ooce/library/libvncserver
 ooce/network/smtp/postfix
 ooce/security/swtpm
+ooce/network/nsd
 ###############################################################################
 .SYSROOT
 ooce/multimedia/minidlna
