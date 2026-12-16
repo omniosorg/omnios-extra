@@ -20,7 +20,7 @@ PROG=nebula
 PKG=ooce/network/nebula
 # Upstream release, and the release of the illumos fork built on it
 UPVER=1.12.0
-FORKREL=3
+FORKREL=4
 # The package version: 1.12.0.3 sorts after every fork release of 1.12.0 and
 # before upstream's next release
 VER=$UPVER.$FORKREL
@@ -28,7 +28,7 @@ VER=$UPVER.$FORKREL
 # the build needs no network. Place it at <mirror>/nebula/ and build with -M.
 SRCVER=$UPVER-illumos.$FORKREL
 BUILDDIR=$PROG-$SRCVER
-set_checksum sha256 c298decbe055ab7c6a8b951ead76887c58ef9e934c210ca7cadb5e8885eaafe0
+set_checksum sha256 bc334b2915fb13b1593024153307c41cace2b97c2243f245c8e5f73371b112fa
 SUMMARY="Nebula"
 DESC="A scalable overlay networking tool with a focus on performance, \
 simplicity and security"
