@@ -134,9 +134,11 @@ extra.omnios ooce/file/acltool
 extra.omnios ooce/file/lsof
 extra.omnios ooce/file/tree
 extra.omnios ooce/fonts/liberation
+extra.omnios ooce/library/abseil
 extra.omnios ooce/library/apr
 extra.omnios ooce/library/apr-util
 extra.omnios ooce/library/bdw-gc
+extra.omnios ooce/library/boost
 extra.omnios ooce/library/cairo
 extra.omnios ooce/library/fcgi2
 extra.omnios ooce/library/fontconfig
