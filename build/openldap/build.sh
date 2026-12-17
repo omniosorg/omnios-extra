@@ -55,7 +55,6 @@ CONFIGURE_OPTS="
     --enable-shared
     --enable-dynamic
     --enable-crypt
-    --without-cyrus-sasl
 "
 COMMON_SLAPD_CONFIGURE_OPTS="
     --bindir=$PREFIX/bin
