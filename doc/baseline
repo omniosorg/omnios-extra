@@ -277,6 +277,7 @@ extra.omnios ooce/system/management/ansible
 extra.omnios ooce/system/mbuffer
 extra.omnios ooce/system/sg3_utils
 extra.omnios ooce/system/smartmontools
+extra.omnios ooce/system/syncthing
 extra.omnios ooce/system/sysstat
 extra.omnios ooce/system/top
 extra.omnios ooce/system/znapzend

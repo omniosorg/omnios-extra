@@ -18,7 +18,7 @@
 
 PROG=go
 PKG=ooce/developer/go-127
-VER=1.27.4
+VER=1.27.5
 SUMMARY="The Go Programming Language"
 DESC="An open source programming language that makes it easy to build simple, "
 DESC+="reliable, and efficient software."

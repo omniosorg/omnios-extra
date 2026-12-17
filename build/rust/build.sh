@@ -19,7 +19,7 @@
 
 PROG=rust
 PKG=ooce/developer/rust
-VER=1.100.0
+VER=1.100.1
 SUMMARY="Rust systems programming language"
 DESC="Rust is a systems programming language that runs blazingly fast, "
 DESC+="prevents segfaults, and guarantees thread safety."
@@ -65,6 +65,7 @@ CONFIGURE_OPTS+="
     --set target.${RUSTTRIPLETS[$BUILD_ARCH]}.cc=$CC
     --set target.${RUSTTRIPLETS[$BUILD_ARCH]}.cxx=$CXX
     --set target.${RUSTTRIPLETS[$BUILD_ARCH]}.ar=$USRBIN/ar
+    --set rust.compress-debuginfo=off
     --enable-rpath
     --enable-ninja
     --disable-codegen-tests

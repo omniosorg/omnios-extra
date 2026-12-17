@@ -18,7 +18,7 @@
 
 PROG=rust
 PKG=ooce/developer/rust
-VER=1.100.0
+VER=1.100.1
 SUMMARY="Rust systems programming language"
 DESC="Rust is a systems programming language that runs blazingly fast, "
 DESC+="prevents segfaults, and guarantees thread safety."
@@ -58,6 +58,7 @@ CONFIGURE_OPTS[aarch64]="
     --set target.${RUSTTRIPLETS[aarch64]}.cc=$aarch64prefix-gcc
     --set target.${RUSTTRIPLETS[aarch64]}.cxx=$aarch64prefix-g++
     --set target.${RUSTTRIPLETS[aarch64]}.ar=$aarch64prefix-ar
+    --set rust.compress-debuginfo=off
 "
 CONFIGURE_OPTS+="
     --release-description=OmniOS/$RELVER
