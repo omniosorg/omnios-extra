@@ -17,7 +17,7 @@
 . ../../lib/build.sh
 
 PROG=redis
-VER=8.10.3
+VER=8.12.2
 PKG=ooce/database/redis
 SUMMARY="$PROG - remote dictionary server"
 DESC="An in-memory key–value database"

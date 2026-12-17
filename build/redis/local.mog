@@ -27,5 +27,8 @@ file ./tmp/src/$(PROG).conf \
 
 <transform file path=etc/$(PREFIX) -> set preserve renamenew>
 
+<transform file path=$(PREFIX)/bin/$(PROG)-server$ \
+    -> set restart_fmri svc:/ooce/database/$(PROG):default>
+
 <include binlink.mog>
 
