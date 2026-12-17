@@ -1,0 +1,3 @@
+01-portable_endian.h.patch
+02-do-not-use-getpwuid_r.patch
+03-aclocal.patch
