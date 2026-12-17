@@ -9,7 +9,7 @@
 | ooce/application/imagemagick	| 7.1.2-31	| https://github.com/ImageMagick/ImageMagick/releases | [omniosorg](https://github.com/omniosorg)
 | ooce/application/links	| 2.30		| http://links.twibright.com/download.php | [omniosorg](https://github.com/omniosorg)
 | ooce/application/listmonk	| 4.1.0		| https://github.com/knadh/listmonk/releases | [omniosorg](https://github.com/omniosorg)
-| ooce/application/mattermost	| 11.7.10	| https://docs.mattermost.com/product-overview/version-archive.html | [omniosorg](https://github.com/omniosorg)
+| ooce/application/mattermost	| 11.7.16	| https://docs.mattermost.com/product-overview/version-archive.html | [omniosorg](https://github.com/omniosorg)
 | ooce/application/mc		| 4.8.33	| http://ftp.midnight-commander.org/?C=N;O=D | [omniosorg](https://github.com/omniosorg)
 | ooce/application/munin	| 2.0.69	| https://github.com/munin-monitoring/munin/releases | [omniosorg](https://github.com/omniosorg)
 | ooce/application/mutt		| 2.4.3		| http://www.mutt.org/download.html | [omniosorg](https://github.com/omniosorg)
