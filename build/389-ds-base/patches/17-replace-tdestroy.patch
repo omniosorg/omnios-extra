@@ -40,3 +40,17 @@ index f2a9e4848..f7e09390f 100644
          ctx->dbis_treeroot = NULL;
          for (i=0; i<ctx->startcfg.max_dbs; i++)
              slapi_ch_free((void**)&ctx->dbi_slots[i].dbname);
+@@ -1506,7 +1506,12 @@ dbmdb_rollback_new_slots(dbmdb_ctx_t *ctx, const int *valid_slots)
+ {
+     size_t i;
+
+-    tdestroy(ctx->dbis_treeroot, free_dbi_node);
++    /* replace tdestroy(ctx->dbis_treeroot, free_dbi_node) */
++    while (ctx->dbis_treeroot != NULL) {
++        void *key = *(void **)ctx->dbis_treeroot;
++        tdelete(key, &ctx->dbis_treeroot, cmp_dbi_names);
++        free_dbi_node(key);
++    }
+     ctx->dbis_treeroot = NULL;
+     for (i = 0; i < (size_t)ctx->startcfg.max_dbs; i++) {
+         if (ctx->dbi_slots[i].dbname) {

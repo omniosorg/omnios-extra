@@ -17,7 +17,7 @@
 . ../../lib/build.sh
 
 PROG=389-ds-base
-VER=3.3.1
+VER=3.3.3
 PKG=ooce/network/389-ds-base
 SUMMARY="Enterprise-class LDAP Server"
 DESC="Enterprise-class LDAP Server"
