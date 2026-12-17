@@ -1,0 +1,37 @@
+#
+# This file and its contents are supplied under the terms of the
+# Common Development and Distribution License ("CDDL"), version 1.0.
+# You may only use this file in accordance with the terms of version
+# 1.0 of the CDDL.
+#
+# A full copy of the text of the CDDL should have accompanied this
+# source. A copy of the CDDL is also available via the Internet at
+# http://www.illumos.org/license/CDDL.
+
+# Copyright 2026 OmniOS Community Edition (OmniOSce) Association.
+
+dir group=dirsrv mode=0755 owner=dirsrv path=var/$(PREFIX)/lib/dirsrv
+dir group=dirsrv mode=0755 owner=dirsrv path=var/$(PREFIX)/log/dirsrv
+
+<transform file path=$(PREFIX)/sbin/ \
+    -> set refresh_fmri svc://ooce/application/dirsrv:default>
+
+<transform path=$(PREFIX)/s?bin/i386 -> drop>
+<transform path=etc/.*\.default$ -> drop>
+<transform path=.*\.la$ -> drop>
+<transform path=.*cockpit.*$ -> drop>
+<transform path=.*/gdb/.*$ -> drop>
+<transform path=.*selinux.*$ -> drop>
+<transform path=.*systemd.*$ -> drop>
+
+<transform file path=etc/$(PREFIX)/dirsrv/.*\. -> set preserve renamenew>
+<transform file path=etc/$(PREFIX)/dirsrv/.*\. -> set overlay allow>
+
+
+
+group groupname=dirsrv gid=389
+user ftpuser=false username=dirsrv uid=389 group=dirsrv \
+    gcos-field="$(PROG) User" home-dir=/var/$(PREFIX)/dirsrv password=NP
+
+license LICENSE license=GPLv3
+

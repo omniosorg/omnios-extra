@@ -1,0 +1,7 @@
+libback-ldbm.so
+libentryuuid-plugin.so
+libentryuuid-syntax-plugin.so
+libpwdchan-plugin.so
+libsvrcore.so.0.0.0
+ns-slapd
+libslapd.so.0.1.0
