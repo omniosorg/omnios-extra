@@ -12,12 +12,12 @@
 # http://www.illumos.org/license/CDDL.
 # }}}
 
-# Copyright 2025 OmniOS Community Edition (OmniOSce) Association.
+# Copyright 2026 OmniOS Community Edition (OmniOSce) Association.
 
 . ../../lib/build.sh
 
 PROG=minisign
-VER=0.12
+VER=2.0.1
 PKG=ooce/security/minisign
 SUMMARY="$PROG"
 DESC="Simple tool to sign files and verify signatures"
@@ -42,6 +42,7 @@ pre_build() {
 
 init
 download_source -nodir $PROG $PROG $VER
+append_builddir $PROG-$VER
 patch_source
 prep_build cmake+ninja
 build -noctf
