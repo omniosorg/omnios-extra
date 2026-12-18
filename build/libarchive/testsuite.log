@@ -1,10 +1,20 @@
+libarchive/archive_write_add_filter_lz4.c:529:4: warning: 'LZ4_resetStreamHC' is deprecated: use LZ4_initStreamHC(s, sizeof(*s)) then LZ4_resetStreamHC_fast(s, level) instead [-Wdeprecated-declarations]
+  529 |                         LZ4_resetStreamHC(lz4->lz4_stream, lz4->compression_level);
+      |                         ^
+/usr/include/lz4hc.h:304:1: note: 'LZ4_resetStreamHC' has been explicitly marked deprecated here
+  304 | LZ4_DEPRECATED("use LZ4_initStreamHC(s, sizeof(*s)) then LZ4_resetStreamHC_fast(s, level) instead") LZ4LIB_API void LZ4_resetStreamHC (LZ4_streamHC_t* streamHCPtr, int compressionLevel);
+      | ^
+/usr/include/lz4.h:812:52: note: expanded from macro 'LZ4_DEPRECATED'
+  812 | #    define LZ4_DEPRECATED(message) __attribute__((deprecated(message)))
+      |                                                    ^
+1 warning generated.
 FAIL: libarchive_test
 PASS: bsdtar_test
 PASS: bsdcpio_test
 PASS: bsdcat_test
 PASS: bsdunzip_test
 ============================================================================
-Testsuite summary for libarchive 3.8.0
+Testsuite summary for libarchive 3.8.10
 ============================================================================
 # TOTAL: 5
 # PASS:  4
@@ -14,10 +24,12 @@ Testsuite summary for libarchive 3.8.0
 # XPASS: 0
 # ERROR: 0
 ============================================================================
-See ./test-suite.log
-Please report to libarchive-discuss@googlegroups.com
+See ./test-suite.log for debugging.
+Some test(s) failed.  Please report this to libarchive-discuss@googlegroups.com,
+together with the test-suite.log file (gzipped) and your system
+information.  Thanks.
 ============================================================================
-make[3]: *** [Makefile:16229: test-suite.log] Error 1
-make[2]: *** [Makefile:16337: check-TESTS] Error 2
-make[1]: *** [Makefile:16578: check-am] Error 2
-make: *** [Makefile:16580: check] Error 2
+make[3]: *** [Makefile:18549: test-suite.log] Error 1
+make[2]: *** [Makefile:18684: check-TESTS] Error 2
+make[1]: *** [Makefile:18925: check-am] Error 2
+make: *** [Makefile:18927: check] Error 2
