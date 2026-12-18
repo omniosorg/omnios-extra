@@ -35,6 +35,7 @@ SKIP: test-c32rtomb-w32-5.sh
 SKIP: test-c32rtomb-w32-6.sh
 SKIP: test-c32rtomb-w32-7.sh
 SKIP: test-c32rtomb-w32-8.sh
+PASS: test-c32tob.sh
 PASS: test-c32tolower.sh
 PASS: test-c32width
 PASS: test-calloc-gnu
@@ -172,7 +173,10 @@ PASS: test-sleep
 PASS: test-sockets
 PASS: test-stat
 PASS: test-stat-time
+PASS: test-stdbit-h
+PASS: test-stdc_rotate_left
 PASS: test-stdckdint-h
+PASS: test-stdcountof-h
 PASS: test-stddef-h
 PASS: test-stdint-h
 PASS: test-stdio-h
@@ -185,6 +189,8 @@ PASS: test-striconveh
 PASS: test-striconveha
 PASS: test-string-h
 PASS: test-strncat
+PASS: test-strncpy
+PASS: test-strnul
 PASS: test-strstr
 PASS: test-symlink
 PASS: test-sys_ioctl-h
@@ -195,6 +201,8 @@ PASS: test-sys_time-h
 PASS: test-sys_types-h
 PASS: test-sys_uio-h
 PASS: test-init.sh
+PASS: test-thread-optim1
+PASS: test-thread-optim2
 PASS: test-thread_self
 PASS: test-thread_create
 PASS: test-time-h
@@ -664,6 +672,7 @@ SKIP: test-wcrtomb-w32-5.sh
 SKIP: test-wcrtomb-w32-6.sh
 SKIP: test-wcrtomb-w32-7.sh
 SKIP: test-wcrtomb-w32-8.sh
+PASS: test-wctob.sh
 PASS: test-wctype-h
 PASS: test-wcwidth
 SKIP: test-windows-mutex-type
@@ -671,8 +680,8 @@ SKIP: test-windows-recmutex-type
 SKIP: test-windows-timedmutex-type
 SKIP: test-windows-timedrecmutex-type
 PASS: test-xalloc-die.sh
-# TOTAL: 673
-# PASS:  637
+# TOTAL: 682
+# PASS:  646
 # SKIP:  36
 # XFAIL: 0
 # FAIL:  0
