@@ -57,7 +57,7 @@
 | ooce/database/victorialogs	| 1.50.0	| https://github.com/VictoriaMetrics/VictoriaLogs/releases | [omniosorg](https://github.com/omniosorg)
 | ooce/database/victoriametrics	| 1.138.0	| https://github.com/VictoriaMetrics/VictoriaMetrics/releases | [gkoh](https://github.com/gkoh)
 | ooce/developer/aarch64-esr-decoder | 0.2.5	| https://github.com/google/aarch64-esr-decoder/releases | [omniosorg](https://github.com/omniosorg)
-| ooce/developer/autoconf-archive | 2024.10.16	| https://ftp.gnu.org/gnu/autoconf-archive/ | [omniosorg](https://github.com/omniosorg)
+| ooce/developer/autoconf-archive | 2026.11.11	| https://ftp.gnu.org/gnu/autoconf-archive/ | [omniosorg](https://github.com/omniosorg)
 | ooce/developer/autogen	| 5.18.16	| https://ftp.gnu.org/gnu/autogen/ | [omniosorg](https://github.com/omniosorg)
 | ooce/developer/bazel		| 6.3.2		| https://github.com/bazelbuild/bazel/releases | [omniosorg](https://github.com/omniosorg)
 | ooce/developer/cargo-c	| 0.10.26	| https://github.com/lu-zero/cargo-c/releases | [omniosorg](https://github.com/omniosorg)
