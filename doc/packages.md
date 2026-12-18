@@ -55,7 +55,7 @@
 | ooce/database/redis		| 8.12.2	| https://download.redis.io/releases/ | [omniosorg](https://github.com/omniosorg)
 | ooce/database/rrdtool		| 1.11.0	| https://github.com/oetiker/rrdtool-1.x/releases | [omniosorg](https://github.com/omniosorg)
 | ooce/database/victorialogs	| 1.56.0	| https://github.com/VictoriaMetrics/VictoriaLogs/releases | [omniosorg](https://github.com/omniosorg)
-| ooce/database/victoriametrics	| 1.138.0	| https://github.com/VictoriaMetrics/VictoriaMetrics/releases | [gkoh](https://github.com/gkoh)
+| ooce/database/victoriametrics	| 1.158.0	| https://github.com/VictoriaMetrics/VictoriaMetrics/releases | [gkoh](https://github.com/gkoh)
 | ooce/developer/aarch64-esr-decoder | 0.2.5	| https://github.com/google/aarch64-esr-decoder/releases | [omniosorg](https://github.com/omniosorg)
 | ooce/developer/autoconf-archive | 2026.11.11	| https://ftp.gnu.org/gnu/autoconf-archive/ | [omniosorg](https://github.com/omniosorg)
 | ooce/developer/autogen	| 5.18.16	| https://ftp.gnu.org/gnu/autogen/ | [omniosorg](https://github.com/omniosorg)

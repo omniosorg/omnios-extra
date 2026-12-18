@@ -18,7 +18,7 @@
 . ../../lib/build.sh
 
 PROG=victoriametrics
-VER=1.138.0
+VER=1.158.0
 PKG=ooce/database/victoriametrics
 SUMMARY="VictoriaMetrics"
 DESC="Fast, cost-effective monitoring solution and time series database."
