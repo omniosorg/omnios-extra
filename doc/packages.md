@@ -113,7 +113,7 @@
 | ooce/library/bdw-gc		| 8.2.8		| https://www.hboehm.info/gc/gc_source/ | [omniosorg](https://github.com/omniosorg)
 | ooce/library/boost		| 1.92.0	| https://archives.boost.io/release | [omniosorg](https://github.com/omniosorg)
 | ooce/library/cairo		| 1.18.4	| https://cairographics.org/releases/ | [omniosorg](https://github.com/omniosorg)
-| ooce/library/fcgi2		| 2.4.7		| https://github.com/FastCGI-Archives/fcgi2/releases | [omniosorg](https://github.com/omniosorg)
+| ooce/library/fcgi2		| 2.4.11	| https://github.com/FastCGI-Archives/fcgi2/releases | [omniosorg](https://github.com/omniosorg)
 | ooce/library/fontconfig	| 2.18.4	| https://gitlab.freedesktop.org/api/v4/projects/fontconfig%2Ffontconfig/repository/tags https://gitlab.freedesktop.org/fontconfig/fontconfig/-/tags | [omniosorg](https://github.com/omniosorg)
 | ooce/library/freetype2	| 2.14.3	| https://sourceforge.net/projects/freetype/files/freetype2/ | [omniosorg](https://github.com/omniosorg)
 | ooce/library/fstrm		| 0.6.1		| https://github.com/farsightsec/fstrm/releases | [omniosorg](https://github.com/omniosorg)
