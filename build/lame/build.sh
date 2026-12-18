@@ -17,12 +17,12 @@
 . ../../lib/build.sh
 
 PROG=lame
-VER=4.0
+VER=4.1
 PKG=ooce/audio/lame
 SUMMARY="The LAME MP3 encoder"
 DESC="A high quality MP3 enocder"
 
-MPG123VER=1.33.7
+MPG123VER=1.34.1
 
 forgo_isaexec
 set_clangver
