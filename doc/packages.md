@@ -91,7 +91,7 @@
 | ooce/developer/protobuf-c	| 1.5.2		| https://github.com/protobuf-c/protobuf-c/releases | [omniosorg](https://github.com/omniosorg)
 | ooce/developer/radare2	| 5.9.2		| https://github.com/radareorg/radare2/releases | [omniosorg](https://github.com/omniosorg)
 | ooce/developer/rust		| 1.100.1	| https://forge.rust-lang.org/infra/other-installation-methods.html | [omniosorg](https://github.com/omniosorg)
-| ooce/developer/subversion	| 1.14.4	| https://downloads.apache.org/subversion/ | [omniosorg](https://github.com/omniosorg)
+| ooce/developer/subversion	| 1.15.0	| https://downloads.apache.org/subversion/ | [omniosorg](https://github.com/omniosorg)
 | ooce/developer/valgrind	| 3.27.1	| https://valgrind.org/downloads/current.html | [omniosorg](https://github.com/omniosorg)
 | ooce/developer/yasm		| 1.3.0		| https://github.com/yasm/yasm/releases https://yasm.tortall.net/ | [omniosorg](https://github.com/omniosorg)
 | ooce/developer/zig-015	| 0.15.2	| https://ziglang.org/download/index.json https://ziglang.org/download/ | [omniosorg](https://github.com/omniosorg)
