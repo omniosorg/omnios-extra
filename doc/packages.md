@@ -117,7 +117,7 @@
 | ooce/library/fontconfig	| 2.18.4	| https://gitlab.freedesktop.org/api/v4/projects/fontconfig%2Ffontconfig/repository/tags https://gitlab.freedesktop.org/fontconfig/fontconfig/-/tags | [omniosorg](https://github.com/omniosorg)
 | ooce/library/freetype2	| 2.15.0	| https://sourceforge.net/projects/freetype/files/freetype2/ | [omniosorg](https://github.com/omniosorg)
 | ooce/library/fstrm		| 0.6.1		| https://github.com/farsightsec/fstrm/releases | [omniosorg](https://github.com/omniosorg)
-| ooce/library/gnutls		| 3.8.13	| https://www.gnupg.org/ftp/gcrypt/gnutls/v3.8/ https://www.gnutls.org/download.html | [omniosorg](https://github.com/omniosorg)
+| ooce/library/gnutls		| 3.8.14	| https://www.gnupg.org/ftp/gcrypt/gnutls/v3.8/ https://www.gnutls.org/download.html | [omniosorg](https://github.com/omniosorg)
 | ooce/library/guile		| 2.0.14	| https://ftp.gnu.org/gnu/guile/ | [omniosorg](https://github.com/omniosorg)
 | ooce/library/icu4c		| 78.2		| https://github.com/unicode-org/icu/releases | [omniosorg](https://github.com/omniosorg)
 | ooce/library/jansson		| 2.15.1	| https://github.com/akheron/jansson/releases | [omniosorg](https://github.com/omniosorg)
