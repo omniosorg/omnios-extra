@@ -1,7 +1,8 @@
 PASS: test-version
 PASS: test-reader
-# TOTAL: 2
-# PASS:  2
+PASS: test-nesting
+# TOTAL: 3
+# PASS:  3
 # SKIP:  0
 # XFAIL: 0
 # FAIL:  0
