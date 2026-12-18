@@ -211,7 +211,7 @@
 | ooce/runtime/tcl		| 8.6.18	| https://sourceforge.net/projects/tcl/files/Tcl/ https://www.tcl.tk/software/tcltk/download.html | [omniosorg](https://github.com/omniosorg)
 | ooce/security/gnupg		| 2.5.22	| https://gnupg.org/download/ | [omniosorg](https://github.com/omniosorg)
 | ooce/security/minisign	| 2.0.1		| https://github.com/jedisct1/minisign/releases | [omniosorg](https://github.com/omniosorg)
-| ooce/security/oath-toolkit	| 2.6.14	| https://download.savannah.nongnu.org/releases/oath-toolkit/ | [omniosorg](https://github.com/omniosorg)
+| ooce/security/oath-toolkit	| 2.6.15	| https://download.savannah.nongnu.org/releases/oath-toolkit/ | [omniosorg](https://github.com/omniosorg)
 | ooce/security/pam_radius	| 3.0.0		| https://github.com/FreeRADIUS/pam_radius/tags | [omniosorg](https://github.com/omniosorg)
 | ooce/security/swtpm		| 0.10.2	| https://github.com/stefanberger/swtpm/releases | [omniosorg](https://github.com/omniosorg)
 | ooce/server/apache-24		| 2.4.72	| https://downloads.apache.org/httpd/ | [omniosorg](https://github.com/omniosorg)

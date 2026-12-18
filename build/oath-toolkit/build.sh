@@ -17,7 +17,7 @@
 . ../../lib/build.sh
 
 PROG=oath-toolkit
-VER=2.6.14
+VER=2.6.15
 PKG=ooce/security/oath-toolkit
 SUMMARY="OATH Toolkit"
 DESC="One-time password components"
