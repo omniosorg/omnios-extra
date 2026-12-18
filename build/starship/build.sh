@@ -17,7 +17,7 @@
 . ../../lib/build.sh
 
 PROG=starship
-VER=1.24.2
+VER=1.28.0
 PKG=ooce/terminal/starship
 SUMMARY="cross-shell prompt"
 DESC="The minimal, blazing-fast, and infinitely customizable prompt "
