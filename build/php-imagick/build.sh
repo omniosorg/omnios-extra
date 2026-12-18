@@ -12,7 +12,7 @@
 # http://www.illumos.org/license/CDDL.
 # }}}
 
-# Copyright 2025 OmniOS Community Edition (OmniOSce) Association.
+# Copyright 2026 OmniOS Community Edition (OmniOSce) Association.
 
 . ../../lib/build.sh
 
@@ -22,7 +22,7 @@ PKG=ooce/application/php-XX/imagick
 SUMMARY="The Imagick PHP extension"
 DESC="The Imagick PHP extension"
 
-PHPVERSIONS="8.2 8.3 8.4 8.5"
+PHPVERSIONS="8.2 8.3 8.4 8.5 8.6"
 
 # The ImageMagick ABI changes frequently. Lock the version
 # pulled into each build of php-imagick.
