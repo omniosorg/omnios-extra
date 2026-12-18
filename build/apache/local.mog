@@ -32,7 +32,7 @@
 <transform file path=var/$(PREFIX)/(?:htdocs|cgi-bin) -> set preserve renamenew>
 
 <transform file path=$(PREFIX)/bin/httpd \
-    -> set restart_fmri svc:/application/$(PROG)$(sVERSION):default>
+    -> set restart_fmri svc:/network/http:$(PROG)$(sVERSION)>
 
 <transform file path=$(PREFIX)/bin/suexec -> set mode 04755>
 
