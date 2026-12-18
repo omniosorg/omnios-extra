@@ -1,4 +1,4 @@
-From ce2ef43ac2332050bfcd2bbb58171a168f03ccf2 Mon Sep 17 00:00:00 2001
+From 52aafe3528d1c8e5cd09b7d8f3ad381cfa67ed5d Mon Sep 17 00:00:00 2001
 From: Andy Fiddaman <illumos@fiddaman.net>
 Date: Mon, 28 Nov 2022 14:51:42 +0000
 Subject: Add support for VNICs
@@ -12,15 +12,15 @@ https://github.com/TritonDataCenter/illumos-kvm-cmd
  net/meson.build |   2 +-
  net/net.c       |   1 +
  net/vnic.c      | 274 ++++++++++++++++++++++++++++++++++++++++++++++++
- qapi/net.json   |  14 ++-
- 7 files changed, 294 insertions(+), 3 deletions(-)
+ qapi/net.json   |  13 ++-
+ 7 files changed, 293 insertions(+), 3 deletions(-)
  create mode 100644 net/vnic.c
 
 diff --git a/meson.build b/meson.build
-index 49a5baf5b5..af136300f6 100644
+index 35e10d8cf1..ecf78616d2 100644
 --- a/meson.build
 +++ b/meson.build
-@@ -854,7 +854,8 @@ elif host_os == 'darwin'
+@@ -868,7 +868,8 @@ elif host_os == 'darwin'
  elif host_os == 'sunos'
    socket = [cc.find_library('socket'),
              cc.find_library('nsl'),
@@ -44,22 +44,22 @@ index e786ab4203..fe087a5e55 100644
  #ifdef CONFIG_NETMAP
  int net_init_netmap(const Netdev *netdev, const char *name,
 diff --git a/net/hub.c b/net/hub.c
-index ee5881f6d5..719792892d 100644
+index 1d1710a198..a961301737 100644
 --- a/net/hub.c
 +++ b/net/hub.c
-@@ -300,6 +300,7 @@ void net_hub_check_clients(void)
-             case NET_CLIENT_DRIVER_STREAM:
-             case NET_CLIENT_DRIVER_DGRAM:
+@@ -309,6 +309,7 @@ void net_hub_check_clients(void)
+ #ifdef CONFIG_VDE
              case NET_CLIENT_DRIVER_VDE:
+ #endif
 +            case NET_CLIENT_DRIVER_VNIC:
              case NET_CLIENT_DRIVER_VHOST_USER:
                  has_host_dev = 1;
                  break;
 diff --git a/net/meson.build b/net/meson.build
-index 9c8068b06d..f4ce379e3b 100644
+index 5bb76d1364..c4667a1525 100644
 --- a/net/meson.build
 +++ b/net/meson.build
-@@ -57,7 +57,7 @@ elif host_os == 'linux'
+@@ -59,7 +59,7 @@ elif host_os == 'linux'
  elif host_os in bsd_oses
    system_ss.add(files('tap.c', 'tap-bsd.c'))
  elif host_os == 'sunos'
@@ -69,10 +69,10 @@ index 9c8068b06d..f4ce379e3b 100644
    system_ss.add(files('tap.c', 'tap-stub.c'))
  endif
 diff --git a/net/net.c b/net/net.c
-index 0a30579ca4..543e95ccef 100644
+index 7c7fb4bd30..3e8eca0469 100644
 --- a/net/net.c
 +++ b/net/net.c
-@@ -1290,6 +1290,7 @@ static int (* const net_client_init_fun[NET_CLIENT_DRIVER__MAX])(
+@@ -1323,6 +1323,7 @@ static int (* const net_client_init_fun[NET_CLIENT_DRIVER__MAX])(
  #ifdef CONFIG_VDE
          [NET_CLIENT_DRIVER_VDE]       = net_init_vde,
  #endif
@@ -361,17 +361,16 @@ index 0000000000..481661b583
 +	return (0);
 +}
 diff --git a/qapi/net.json b/qapi/net.json
-index 1a6382825c..956ae5c2f6 100644
+index f0312dfb71..0d78568734 100644
 --- a/qapi/net.json
 +++ b/qapi/net.json
-@@ -551,6 +551,17 @@
+@@ -580,6 +580,16 @@
      '*group': 'str',
      '*mode':  'uint16' } }
  
 +##
 +# @NetdevVNICOptions:
-+#
-+# Connect to a VNIC on the host.
++#     Connect to a VNIC on the host.
 +#
 +# @ifname: VNIC interface name
 +##
@@ -381,21 +380,21 @@ index 1a6382825c..956ae5c2f6 100644
 +
  ##
  # @NetdevBridgeOptions:
- #
-@@ -924,7 +935,7 @@
- { 'enum': 'NetClientDriver',
-   'data': [ 'none', 'nic', 'user', 'tap', 'l2tpv3', 'socket', 'stream',
-             'dgram', 'vde', 'bridge', 'hubport', 'netmap', 'vhost-user',
--            'vhost-vdpa',
-+            'vhost-vdpa', 'vnic',
+ #     Connect a host TAP network interface to a host bridge device.
+@@ -945,7 +955,7 @@
+             { 'name': 'vde', 'if': 'CONFIG_VDE' },
+             'bridge', 'hubport',
+             { 'name': 'netmap', 'if': 'CONFIG_NETMAP' },
+-            'vhost-user', 'vhost-vdpa',
++            'vhost-user', 'vhost-vdpa', 'vnic',
              { 'name': 'passt', 'if': 'CONFIG_PASST' },
              { 'name': 'af-xdp', 'if': 'CONFIG_AF_XDP' },
              { 'name': 'vmnet-host', 'if': 'CONFIG_VMNET' },
-@@ -956,6 +967,7 @@
-     'stream':   'NetdevStreamOptions',
+@@ -978,6 +988,7 @@
      'dgram':    'NetdevDgramOptions',
-     'vde':      'NetdevVdeOptions',
+     'vde':      { 'type': 'NetdevVdeOptions',
+                   'if': 'CONFIG_VDE' },
 +    'vnic':     'NetdevVNICOptions',
      'bridge':   'NetdevBridgeOptions',
      'hubport':  'NetdevHubPortOptions',
-     'netmap':   'NetdevNetmapOptions',
+     'netmap':   { 'type': 'NetdevNetmapOptions',

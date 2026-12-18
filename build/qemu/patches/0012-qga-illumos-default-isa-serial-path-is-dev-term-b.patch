@@ -1,4 +1,4 @@
-From b96510a945c328e2336fc78b3e2ca9de973fa8ce Mon Sep 17 00:00:00 2001
+From d67e284365233de7e579e23b36cbc729f8b79981 Mon Sep 17 00:00:00 2001
 From: Andy Fiddaman <illumos@fiddaman.net>
 Date: Tue, 6 Oct 2026 19:25:56 +0100
 Subject: qga: illumos: default isa-serial path is /dev/term/b

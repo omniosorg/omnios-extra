@@ -1,0 +1,25 @@
+From d39ed774f6ee71daf7b9d4099c657a06c0ca114c Mon Sep 17 00:00:00 2001
+From: Andy Fiddaman <illumos@fiddaman.net>
+Date: Fri, 18 Dec 2026 23:25:16 +0000
+Subject: qga: do not print the configuration file name twice in
+ usage()
+
+QGA_CONF_DEFAULT already includes the file name, so the help text
+showed the default configuration file as .../qemu-ga.conf/qemu-ga.conf
+---
+ qga/main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/qga/main.c b/qga/main.c
+index c80d5f09c3..6390dc4ee0 100644
+--- a/qga/main.c
++++ b/qga/main.c
+@@ -266,7 +266,7 @@ static void usage(const char *cmd)
+ QEMU_COPYRIGHT "\n"
+ "\n"
+ "  -c, --config=PATH configuration file path (default is\n"
+-"                    %s/qemu-ga.conf\n"
++"                    %s\n"
+ "                    unless overridden by the QGA_CONF environment variable)\n"
+ "  -m, --method      transport method: one of unix-listen, virtio-serial,\n"
+ "                    isa-serial, or vsock-listen (virtio-serial is the default)\n"

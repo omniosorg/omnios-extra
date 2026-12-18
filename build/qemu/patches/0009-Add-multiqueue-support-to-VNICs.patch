@@ -1,12 +1,12 @@
-From e470e93aaa86ec8a457ffde50e580e9e6b1e499a Mon Sep 17 00:00:00 2001
+From 732892754daba45d1a5947fe3667716e4d76eaf5 Mon Sep 17 00:00:00 2001
 From: Andy Fiddaman <illumos@fiddaman.net>
 Date: Wed, 19 Aug 2026 20:14:46 +0000
 Subject: Add multiqueue support to VNICs
 
 ---
- net/vnic.c    | 259 +++++++++++++++++++++++++++++++++++++++-----------
+ net/vnic.c    | 267 ++++++++++++++++++++++++++++++++++++++------------
  qapi/net.json |   6 +-
- 2 files changed, 207 insertions(+), 58 deletions(-)
+ 2 files changed, 211 insertions(+), 62 deletions(-)
 
 diff --git a/net/vnic.c b/net/vnic.c
 index 481661b583..abcfc8af8b 100644
@@ -344,27 +344,31 @@ index 481661b583..abcfc8af8b 100644
  
 -	ncp = qemu_new_net_client(&net_vnic_info, peer, "vnic", name);
 -	vsp = DO_UPCAST(VNICState, vns_nc, ncp);
+-
+-	ret = dlpi_open(vnic->ifname, &vsp->vns_hdl, DLPI_RAW);
+-	if (ret != DLPI_SUCCESS) {
+-		error_report("vnic: failed to open interface %s, err %d",
+-		    vnic->ifname, ret);
 +	queues = vnic->has_queues ? vnic->queues : 1;
 +	if (queues < 1 || queues > VNIC_MAX_QUEUES) {
 +		error_report("vnic: invalid number of queues %" PRId64
 +		    " for interface %s (must be 1-%d)",
 +		    queues, vnic->ifname, VNIC_MAX_QUEUES);
-+		return (-1);
-+	}
-+
-+	vsh = g_new0(VNICShared, 1);
-+	vsh->vsh_nqueues = queues;
- 
--	ret = dlpi_open(vnic->ifname, &vsp->vns_hdl, DLPI_RAW);
-+	ret = dlpi_open(vnic->ifname, &vsh->vsh_hdl, DLPI_RAW);
- 	if (ret != DLPI_SUCCESS) {
- 		error_report("vnic: failed to open interface %s, err %d",
- 		    vnic->ifname, ret);
-+		g_free(vsh);
  		return (-1);
  	}
  
 -	ret = dlpi_bind(vsp->vns_hdl, DLPI_ANY_SAP, &vsp->vns_sap);
++	vsh = g_new0(VNICShared, 1);
++	vsh->vsh_nqueues = queues;
++
++	ret = dlpi_open(vnic->ifname, &vsh->vsh_hdl, DLPI_RAW);
++	if (ret != DLPI_SUCCESS) {
++		error_report("vnic: failed to open interface %s, err %d",
++		    vnic->ifname, ret);
++		g_free(vsh);
++		return (-1);
++	}
++
 +	ret = dlpi_bind(vsh->vsh_hdl, DLPI_ANY_SAP, &vsh->vsh_sap);
  	if (ret != DLPI_SUCCESS) {
  		error_report("vnic: failed to bind interface %s, err %d",
@@ -411,16 +415,16 @@ index 481661b583..abcfc8af8b 100644
  
 -	vsp->vns_fd = fd;
 +	vsh->vsh_fd = fd;
-+
+ 
+-	snprintf(vsp->vns_nc.info_str, sizeof (vsp->vns_nc.info_str),
+-	    "ifname=%s", vnic->ifname);
 +	for (i = 0; i < queues; i++) {
 +		ncp = qemu_new_net_client(&net_vnic_info, peer, "vnic", name);
 +		vsp = DO_UPCAST(VNICState, vns_nc, ncp);
 +		vsp->vns_shared = vsh;
 +		vsh->vsh_queues[i] = vsp;
 +		vsh->vsh_refcnt++;
- 
--	snprintf(vsp->vns_nc.info_str, sizeof (vsp->vns_nc.info_str),
--	    "ifname=%s", vnic->ifname);
++
 +		snprintf(vsp->vns_nc.info_str, sizeof (vsp->vns_nc.info_str),
 +		    "ifname=%s,queue=%d", vnic->ifname, i);
 +	}
@@ -437,11 +441,11 @@ index 481661b583..abcfc8af8b 100644
 +	return (-1);
  }
 diff --git a/qapi/net.json b/qapi/net.json
-index 956ae5c2f6..c595db8511 100644
+index 0d78568734..dd2726d87f 100644
 --- a/qapi/net.json
 +++ b/qapi/net.json
-@@ -557,10 +557,14 @@
- # Connect to a VNIC on the host.
+@@ -585,10 +585,14 @@
+ #     Connect to a VNIC on the host.
  #
  # @ifname: VNIC interface name
 +#

@@ -13,6 +13,7 @@
 license COPYING license=GPLv2
 
 # drop unwanted stuff
+<transform dir path=var/run$ -> drop>
 <transform path=$(PREFIX)/share/(?:applications|icons|doc) -> drop>
 
 $(SHIPETC)dir group=bin mode=0755 owner=root path=etc/$(PREFIX)

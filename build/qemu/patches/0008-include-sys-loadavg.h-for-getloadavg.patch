@@ -1,4 +1,4 @@
-From 5aacadeadfb284da754a862cf454471fd27f939d Mon Sep 17 00:00:00 2001
+From 16c2afbf3a1a09586a62cce9ff522b64fa5edc1f Mon Sep 17 00:00:00 2001
 From: Dominik Hassler <hadfl@omnios.org>
 Date: Sat, 10 May 2025 19:52:04 +0000
 Subject: include sys/loadavg.h for getloadavg
@@ -8,7 +8,7 @@ Subject: include sys/loadavg.h for getloadavg
  1 file changed, 4 insertions(+)
 
 diff --git a/qga/commands-posix.c b/qga/commands-posix.c
-index 837be51c40..19cd12e854 100644
+index 39e772b3ff..010ea8ed59 100644
 --- a/qga/commands-posix.c
 +++ b/qga/commands-posix.c
 @@ -50,6 +50,10 @@

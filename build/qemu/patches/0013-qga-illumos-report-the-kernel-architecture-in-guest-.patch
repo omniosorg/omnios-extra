@@ -1,4 +1,4 @@
-From 1cd147ecda7b2f76b9251a650fb378dce69d75ab Mon Sep 17 00:00:00 2001
+From 8438ead710f926f195f7c223b1a6aadb482c0590 Mon Sep 17 00:00:00 2001
 From: Andy Fiddaman <illumos@fiddaman.net>
 Date: Tue, 6 Oct 2026 19:33:55 +0100
 Subject: qga: illumos: report the kernel architecture in
@@ -12,7 +12,7 @@ Use sysinfo(SI_ARCHITECTURE_K), giving amd64 or aarch64.
  1 file changed, 15 insertions(+)
 
 diff --git a/qga/commands-posix.c b/qga/commands-posix.c
-index b902f3d51d..4ecac3d333 100644
+index 14efeba96b..c389dd9d42 100644
 --- a/qga/commands-posix.c
 +++ b/qga/commands-posix.c
 @@ -52,6 +52,7 @@
@@ -23,7 +23,7 @@ index b902f3d51d..4ecac3d333 100644
  #if defined(__x86_64__) || defined(__i386__)
  #include <sys/sysi86.h>
  #endif
-@@ -1402,7 +1403,21 @@ GuestOSInfo *qmp_guest_get_osinfo(Error **errp)
+@@ -1416,7 +1417,21 @@ GuestOSInfo *qmp_guest_get_osinfo(Error **errp)
      } else {
          info->kernel_version = g_strdup(kinfo.version);
          info->kernel_release = g_strdup(kinfo.release);

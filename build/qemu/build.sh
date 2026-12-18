@@ -17,7 +17,7 @@
 . ../../lib/build.sh
 
 PROG=qemu
-VER=11.1.2
+VER=11.2.0
 PKG=ooce/emulator/qemu
 SUMMARY="$PROG"
 DESC="A generic and open source machine emulator and virtualizer"
@@ -88,7 +88,7 @@ set_standard POSIX+EXTENSIONS CFLAGS
 
 CONFIGURE_OPTS="
     --sysconfdir=/etc$OPREFIX
-    --localstatedir=/var$PREFIX
+    --localstatedir=/var
     --enable-docs
 "
 CONFIGURE_OPTS[aarch64]+="
