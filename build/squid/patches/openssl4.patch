@@ -297,7 +297,7 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/src/ssl/support.cc a/src/ssl/
          return std::nullopt;
      }
  
-@@ -856,7 +856,7 @@ Ssl::InitClientContext(Security::Context
+@@ -852,7 +852,7 @@ Ssl::InitClientContext(Security::Context
  
  /// \ingroup ServerProtocolSSLInternal
  static const char *
@@ -306,7 +306,7 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/src/ssl/support.cc a/src/ssl/
  {
      static char buffer[1024];
      buffer[0] = '\0';
-@@ -879,7 +879,7 @@ ssl_get_attribute(X509_NAME * name, cons
+@@ -875,7 +875,7 @@ ssl_get_attribute(X509_NAME * name, cons
  const char *
  Ssl::GetX509UserAttribute(X509 * cert, const char *attribute_name)
  {
@@ -315,7 +315,7 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/src/ssl/support.cc a/src/ssl/
      const char *ret;
  
      if (!cert)
-@@ -933,7 +933,7 @@ const char *
+@@ -929,7 +929,7 @@ const char *
  Ssl::GetX509CAAttribute(X509 * cert, const char *attribute_name)
  {
  
@@ -324,7 +324,7 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/src/ssl/support.cc a/src/ssl/
      const char *ret;
  
      if (!cert)
-@@ -1484,7 +1484,7 @@ void Ssl::InRamCertificateDbKey(const Ss
+@@ -1480,7 +1480,7 @@ void Ssl::InRamCertificateDbKey(const Ss
      if (certProperties.mimicCert) {
          if (auto *sig = Ssl::X509_get_signature(certProperties.mimicCert)) {
              origSignatureAsKey = true;
