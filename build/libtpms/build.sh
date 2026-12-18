@@ -17,7 +17,7 @@
 . ../../lib/build.sh
 
 PROG=libtpms
-VER=0.10.2
+VER=0.10.3
 PKG=ooce/library/libtpms
 SUMMARY="$PROG"
 DESC="$PROG - library that targets the integration of TPM functionality "
