@@ -12,12 +12,12 @@
 # http://www.illumos.org/license/CDDL.
 # }}}
 
-# Copyright 2024 OmniOS Community Edition (OmniOSce) Association.
+# Copyright 2026 OmniOS Community Edition (OmniOSce) Association.
 
 . ../../lib/build.sh
 
 PROG=tcpdump
-VER=4.99.5
+VER=4.99.7
 PKG=ooce/network/tcpdump
 SUMMARY="tcpdump - TCP packet analyzer"
 DESC="tcpdump - a powerful command-line TCP packet analyzer"
@@ -35,7 +35,6 @@ patch_source
 prep_build
 build
 run_testsuite check
-strip_install
 make_package
 clean_up
 

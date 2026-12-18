@@ -192,7 +192,7 @@
 | ooce/network/smtp/postfix	| 3.11.8	| https://postfix.fupp.net/pub/ | [omniosorg](https://github.com/omniosorg)
 | ooce/network/proxy/squid	| 7.8		| https://github.com/squid-cache/squid/releases | [cgrzemba](https://github.com/cgrzemba)
 | ooce/network/tailscale	| 1.106.5	| https://github.com/nshalman/tailscale/releases https://www.tailscale.com/ | [nshalman](https://github.com/nshalman)
-| ooce/network/tcpdump		| 4.99.5	| https://www.tcpdump.org/release/ | [omniosorg](https://github.com/omniosorg)
+| ooce/network/tcpdump		| 4.99.7	| https://www.tcpdump.org/release/ | [omniosorg](https://github.com/omniosorg)
 | ooce/network/unbound		| 1.26.3	| https://nlnetlabs.nl/downloads/unbound/ | [omniosorg](https://github.com/omniosorg)
 | ooce/network/znc		| 1.10.3	| https://znc.in/releases/ | [omniosorg](https://github.com/omniosorg)
 | ooce/ooceapps			| github-latest	| https://github.com/omniosorg/ooceapps/releases | [omniosorg](https://github.com/omniosorg)
