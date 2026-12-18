@@ -203,7 +203,6 @@ extra.omnios ooce/library/unbound
 extra.omnios ooce/library/unistring
 extra.omnios ooce/library/yaml
 extra.omnios ooce/multimedia/dav1d
-extra.omnios ooce/multimedia/dcraw
 extra.omnios ooce/multimedia/exif
 extra.omnios ooce/multimedia/ffmpeg
 extra.omnios ooce/multimedia/mediasrv-common
