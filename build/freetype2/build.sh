@@ -18,7 +18,7 @@
 . ../../lib/build.sh
 
 PROG=freetype
-VER=2.14.3
+VER=2.15.0
 PKG=ooce/library/freetype2
 SUMMARY="$PROG"
 DESC="A Free, High-Quality, and Portable Font Engine"
