@@ -18,7 +18,7 @@
 . ../../lib/build.sh
 
 PROG=squid
-VER=7.5
+VER=7.8
 PKG=ooce/network/proxy/squid
 SUMMARY="Squid WEB Proxy"
 DESC="Squid is a caching proxy for the Web supporting HTTP, HTTPS, FTP, "

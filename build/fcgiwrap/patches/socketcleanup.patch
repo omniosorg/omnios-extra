@@ -1,7 +1,7 @@
-diff -wpruN '--exclude=*.orig' a~/fcgiwrap.c a/fcgiwrap.c
+diff -wpruN --no-dereference '--exclude=*.orig' a~/fcgiwrap.c a/fcgiwrap.c
 --- a~/fcgiwrap.c	1970-01-01 00:00:00
 +++ a/fcgiwrap.c	1970-01-01 00:00:00
-@@ -687,6 +687,8 @@ static int setup_socket(char *url) {
+@@ -732,6 +732,8 @@ static int setup_socket(char *url) {
  	} sa;
  
  	if (!strncmp(p, "unix:", sizeof("unix:") - 1)) {
@@ -10,7 +10,7 @@ diff -wpruN '--exclude=*.orig' a~/fcgiwrap.c a/fcgiwrap.c
  		p += sizeof("unix:") - 1;
  
  		if (strlen(p) >= UNIX_PATH_MAX) {
-@@ -698,6 +700,36 @@ static int setup_socket(char *url) {
+@@ -743,6 +745,36 @@ static int setup_socket(char *url) {
  		sockaddr_size = sizeof sa.sa_un;
  		sa.sa_un.sun_family = AF_UNIX;
  		strcpy(sa.sa_un.sun_path, p);

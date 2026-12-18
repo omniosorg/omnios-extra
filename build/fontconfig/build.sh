@@ -12,12 +12,12 @@
 # http://www.illumos.org/license/CDDL.
 # }}}
 
-# Copyright 2025 OmniOS Community Edition (OmniOSce) Association.
+# Copyright 2026 OmniOS Community Edition (OmniOSce) Association.
 
 . ../../lib/build.sh
 
 PROG=fontconfig
-VER=2.16.0
+VER=2.18.4
 PKG=ooce/library/fontconfig
 SUMMARY="$PROG"
 DESC="A library for configuring and customizing font access"
@@ -67,7 +67,7 @@ pre_configure() {
     "
 
     LDFLAGS[$arch]+=" -L$OPREFIX/${LIBDIRS[$arch]}"
-    LDFLAGS[$arch]+=" -R$OPREFIX/${LIBDIRS[$arch]}"
+    LDFLAGS[$arch]+=" -Wl,-R$OPREFIX/${LIBDIRS[$arch]}"
 }
 
 post_install() {

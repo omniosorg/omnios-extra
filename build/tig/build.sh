@@ -13,23 +13,24 @@
 # }}}
 
 # Copyright 2022 Martin Samuelsson
-# Copyright 2024 OmniOS Community Edition (OmniOSce) Association.
+# Copyright 2026 OmniOS Community Edition (OmniOSce) Association.
 
 . ../../lib/build.sh
 
 PROG=tig
-VER=2.5.10
+VER=2.6.1
 PKG=ooce/application/tig
 SUMMARY="Tig: text-mode interface for Git"
-DESC="Tig is an ncurses-based text-mode interface for git. \
-    It functions mainly as a Git repository browser, but can \
-    also assist in staging changes for commit at chunk level \
-    and act as a pager for output from various Git commands."
+DESC="Tig is an ncurses-based text-mode interface for git. "
+DESC+="It functions mainly as a Git repository browser, but can "
+DESC+="also assist in staging changes for commit at chunk level "
+DESC+="and act as a pager for output from various Git commands."
 
 OPREFIX=$PREFIX
 PREFIX+=/$PROG
 
 set_arch 64
+test_relver '>=' 151061 && set_clangver
 
 XFORM_ARGS="
     -DOPREFIX=${OPREFIX#/}
@@ -45,7 +46,6 @@ download_source $PROG $PROG $VER
 patch_source
 prep_build
 build
-strip_install
 make_package
 clean_up
 

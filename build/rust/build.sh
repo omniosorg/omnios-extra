@@ -109,7 +109,10 @@ pre_configure() {
         export CARGO_TARGET_${tripuc}_RUSTFLAGS="-C link-arg=--sysroot=${SYSROOT[$a]}"
     done
 
-    CONFIGURE_OPTS+=" --target=$target"
+    CONFIGURE_OPTS+=" --target=$target,wasm32-unknown-unknown"
+
+    # wasm32-unknown-unknown uses rust-lld
+    CONFIGURE_OPTS+=" --enable-lld"
 }
 
 pre_install() {

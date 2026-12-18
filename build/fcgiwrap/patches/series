@@ -1,3 +1,2 @@
 Makefile.in.patch
-fcgiwrap.c.patch
 socketcleanup.patch

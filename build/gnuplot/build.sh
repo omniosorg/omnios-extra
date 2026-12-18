@@ -12,12 +12,12 @@
 # http://www.illumos.org/license/CDDL.
 # }}}
 
-# Copyright 2025 OmniOS Community Edition (OmniOSce) Association.
+# Copyright 2026 OmniOS Community Edition (OmniOSce) Association.
 
 . ../../lib/build.sh
 
 PROG=gnuplot
-VER=6.0.2
+VER=6.0.6
 PKG=ooce/application/gnuplot
 SUMMARY="gnuplot"
 DESC="A portable command-line driven graphing utility"
@@ -28,7 +28,7 @@ OPREFIX=$PREFIX
 PREFIX+="/$PROG"
 
 set_arch 64
-test_relver '>=' 151049 && set_clangver
+set_clangver
 
 XFORM_ARGS="
     -DOPREFIX=${OPREFIX#/}
@@ -40,7 +40,7 @@ XFORM_ARGS="
 CONFIGURE_OPTS+=" --with-qt=no"
 
 CPPFLAGS+=" -I$OPREFIX/include"
-LDFLAGS[amd64]+=" -L$OPREFIX/lib/amd64 -Wl,-R$OPREFIX/lib/amd64"
+LDFLAGS[amd64]+=" -L$OPREFIX/${LIBDIRS[amd64]} -Wl,-R$OPREFIX/${LIBDIRS[amd64]}"
 
 init
 download_source $PROG $PROG $VER

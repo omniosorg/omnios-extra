@@ -12,12 +12,12 @@
 # http://www.illumos.org/license/CDDL.
 # }}}
 
-# Copyright 2024 OmniOS Community Edition (OmniOSce) Association.
+# Copyright 2026 OmniOS Community Edition (OmniOSce) Association.
 
 . ../../lib/build.sh
 
 PROG=yaml
-VER=0.2.5
+VER=0.2.7
 PKG=ooce/library/yaml
 SUMMARY="LibYAML"
 DESC="$SUMMARY - A C library for parsing and emitting YAML."

@@ -12,12 +12,12 @@
 # http://www.illumos.org/license/CDDL.
 # }}}
 
-# Copyright 2025 OmniOS Community Edition (OmniOSce) Association.
+# Copyright 2026 OmniOS Community Edition (OmniOSce) Association.
 
 . ../../lib/build.sh
 
 PROG=mtr
-VER=0.96
+VER=0.97
 PKG=ooce/network/mtr
 SUMMARY="mtr - network diagnostic tool"
 DESC="mtr combines the functionality of the traceroute and ping programs into "

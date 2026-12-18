@@ -15,6 +15,7 @@ depend fmri=ooce/application/php-82 type=require
 depend fmri=ooce/application/php-83 type=require
 depend fmri=ooce/application/php-84 type=require
 depend fmri=ooce/application/php-85 type=require
+depend fmri=ooce/application/php-86 type=require
 depend fmri=ooce/audio/flac type=require
 depend fmri=ooce/audio/lame type=require
 depend fmri=ooce/audio/opus type=require

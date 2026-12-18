@@ -17,7 +17,7 @@
 . ../../lib/build.sh
 
 PROG=valgrind
-VER=3.27.1
+VER=3.28.1
 PKG=ooce/developer/valgrind
 SUMMARY="An instrumentation framework for building dynamic analysis tools."
 DESC="Valgrind tools can automatically detect many memory management and "

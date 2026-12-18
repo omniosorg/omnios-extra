@@ -1,16 +1,24 @@
-Running tests from /tmp/build_pmb/tcpdump-4.99.5/tcpdump-4.99.5/tests
+Running tests from /temp/build_hadfl/tcpdump-4.99.7/tcpdump-4.99.7/tests
 with ./tcpdump, version:
-tcpdump version 4.99.5
-libpcap version 1.10.5
-OpenSSL 3.3.2 3 Sep 2024
+tcpdump version 4.99.7
+libpcap version 1.11.1 (64-bit time_t)
+OpenSSL 4.1.1 1 Dec 2026
 64-bit build, 64-bit time_t
 ./tcpdump --fp-type => HAVE_FPTYPE1
+./tcpdump --time-t-size => 64
+
     print-x                                 : passed
     print-xx                                : passed
     print-X                                 : passed
     print-XX                                : passed
     print-A                                 : passed
     print-AA                                : passed
+    timestamp_invalid_micro                 : passed
+    timestamp_invalid_nano                  : passed
+    tcp_rst_data                            : passed
+    tcp_rst_data                            : passed
+    tcp_rst_data-trunc                      : passed
+    tcp_rst_data-trunc                      : passed
     bgp_vpn_attrset                         : passed
     mpbgp-linklocal-nexthop                 : passed
     bgp_infloop-v                           : passed
@@ -51,11 +59,7 @@ OpenSSL 3.3.2 3 Sep 2024
     ldp-common-session                      : passed
     ldp_infloop                             : passed
     lspping-fec-ldp                         : passed
-    lspping-fec-ldp-v                       : passed
-    lspping-fec-ldp-vv                      : passed
     lspping-fec-rsvp                        : passed
-    lspping-fec-rsvp-v                      : passed
-    lspping-fec-rsvp-vv                     : passed
     mpls-traceroute                         : passed
     mpls-traceroute-v                       : passed
     mpls-over-udp                           : passed
@@ -72,6 +76,8 @@ OpenSSL 3.3.2 3 Sep 2024
     ikev2four                               : passed
     ikev2fourv                              : passed
     ikev2fourv4                             : passed
+    ikev2-id-normal                         : passed
+    ikev2-id-short                          : passed
     ikev2pI2-segfault                       : passed
     ikev2pI2-segfault-v                     : passed
     dio02                                   : passed
@@ -99,7 +105,6 @@ OpenSSL 3.3.2 3 Sep 2024
     ppp_error_hexdump                       : passed
     pppoe                                   : passed
     pppoes                                  : passed
-    pppoes_id                               : passed
     truncated_aack                          : passed
     ppp-invalid-lengths                     : passed
     igmpv1                                  : passed
@@ -114,6 +119,10 @@ OpenSSL 3.3.2 3 Sep 2024
     icmpv6-RFC2894-RR                       : passed
     icmpv6-RFC2894-RR-v                     : passed
     icmpv6-ni-flags                         : passed
+    icmpv6_nodeinfo_queryipv4               : passed
+    icmpv6_nodeinfo_replyipv4               : passed
+    icmpv6_nodeinfo_queryipv6               : passed
+    icmpv6_nodeinfo_replyipv6               : passed
     spb                                     : passed
     spb_bpduv4                              : passed
     spb_bpduv4-v                            : passed
@@ -151,6 +160,7 @@ OpenSSL 3.3.2 3 Sep 2024
     mptcp-fclose                            : passed
     mptcp-aa-v1                             : passed
     mptcp-aa-echo                           : passed
+    mptcp-tcprst                            : passed
     tfo                                     : passed
     scps_invalid                            : passed
     802.11_exthdr                           : passed
@@ -179,6 +189,9 @@ OpenSSL 3.3.2 3 Sep 2024
     dns_udp-v                               : passed
     dns_udp-vv                              : passed
     dns_udp-vvv                             : passed
+    ppp_ip_udp_dns-vv                       : passed
+    dns_udp-g                               : passed
+    dns_udp-vg                              : passed
     dns_tcp_8053                            : passed
     dns_tcp_8053-T                          : passed
     dns_udp_8053                            : passed
@@ -271,12 +284,11 @@ OpenSSL 3.3.2 3 Sep 2024
     aoe_1                                   : passed
     aoe_1-v                                 : passed
     geneve-vv                               : passed
-    geneve-vni                              : passed
-    geneve-tcp                              : passed
     dhcp-rfc3004                            : passed
     dhcp-rfc4388                            : passed
     dhcp-rfc5859                            : passed
     dhcp-mud                                : passed
+    dhcp-option-33                          : passed
     vxlan                                   : passed
     pptp                                    : passed
     pptp-v                                  : passed
@@ -298,6 +310,9 @@ OpenSSL 3.3.2 3 Sep 2024
     lisp_eid_notify                         : passed
     lisp_eid_register                       : passed
     lisp_ipv6_eid                           : passed
+    lisp_eid_notify-v                       : passed
+    lisp_eid_register-v                     : passed
+    lisp_ipv6_eid-v                         : passed
     nsh                                     : passed
     nsh-vvv                                 : passed
     nsh-over-vxlan-gpe                      : passed
@@ -354,8 +369,6 @@ OpenSSL 3.3.2 3 Sep 2024
     relts-0x80000000                        : passed
     ipv6hdr-heapoverflow                    : passed
     ipv6hdr-heapoverflow-v                  : passed
-    otv-heapoverflow-1                      : passed
-    otv-heapoverflow-2                      : passed
     q933-heapoverflow-2                     : passed
     atm-heapoverflow                        : passed
     ipv6-next-header-oobr-1                 : passed
@@ -468,6 +481,7 @@ OpenSSL 3.3.2 3 Sep 2024
     pim_header_asan-3                       : passed
     pim_header_asan-4                       : passed
     ip6_frag_asan                           : passed
+    ip6_frag_asan-v                         : passed
     radius_attr_asan                        : passed
     ospf6_decode_v3_asan                    : passed
     ip_ts_opts_asan                         : passed
@@ -493,6 +507,7 @@ OpenSSL 3.3.2 3 Sep 2024
     rsvp_uni-oobr-2                         : passed
     rsvp_uni-oobr-3                         : passed
     rpki-rtr-oobr                           : passed
+    rpki-rtr-oobr-vv                        : passed
     lldp_8023_mtu-oobr                      : passed
     bgp_vpn_rt-oobr                         : passed
     cfm_sender_id-oobr                      : passed
@@ -536,7 +551,6 @@ OpenSSL 3.3.2 3 Sep 2024
     dns-zlip-2                              : passed
     dns-zlip-3                              : passed
     ntp                                     : passed
-    ntp-v                                   : passed
     ntp-time                                : passed
     ntp-time--v                             : passed
     ntp-control                             : passed
@@ -570,6 +584,7 @@ OpenSSL 3.3.2 3 Sep 2024
     ptp_ethernet                            : passed
     ptp_corrections                         : passed
     ptp_v2_1                                : passed
+    ptp_management                          : passed
     ldp_tlv_print-oobr                      : passed
     dns-badlabel                            : passed
     igrp-oobr                               : passed
@@ -589,7 +604,16 @@ OpenSSL 3.3.2 3 Sep 2024
     lwres-pointer-arithmetic-ub             : passed
     ospf-signed-integer-ubsan               : passed
     bgp-ub                                  : passed
-FILE: /tmp/build_pmb/tcpdump-4.99.5/tcpdump-4.99.5/tests/crypto.tests
+    fletcher-checksum-negative-shift        : passed
+    accecn_handshake                        : passed
+    ipv6_mobility_1                         : passed
+    ipv6_mobility_1-v                       : passed
+    gso-ipv4                                : passed
+    gso-ipv6                                : passed
+    bigtcp-ipv4                             : passed
+    bigtcp-ipv6-hbh                         : passed
+    icmp-length-zero                        : passed
+FILE: /temp/build_hadfl/tcpdump-4.99.7/tcpdump-4.99.7/tests/crypto.tests
     esp1                                    : passed
     esp2                                    : passed
     esp3                                    : passed
@@ -602,14 +626,14 @@ FILE: /tmp/build_pmb/tcpdump-4.99.5/tcpdump-4.99.5/tests/crypto.tests
     bgp-aigp-oobr-ssl                       : passed
     bgp-as-path-oobr-nossl                  : skipped (HAVE_LIBCRYPTO set)
     bgp-aigp-oobr-nossl                     : skipped (HAVE_LIBCRYPTO set)
-FILE: /tmp/build_pmb/tcpdump-4.99.5/tcpdump-4.99.5/tests/isis-seg-fault-1-v.tests
+FILE: /temp/build_hadfl/tcpdump-4.99.7/tcpdump-4.99.7/tests/isis-seg-fault-1-v.tests
     isis-seg-fault-1-v                      : passed
-FILE: /tmp/build_pmb/tcpdump-4.99.5/tcpdump-4.99.5/tests/lmp-v.tests
+FILE: /temp/build_hadfl/tcpdump-4.99.7/tcpdump-4.99.7/tests/lmp-v.tests
     lmp-v-fptype1                           : passed
     lmp-v-fptype2                           : skipped (HAVE_FPTYPE2 not set)
-FILE: /tmp/build_pmb/tcpdump-4.99.5/tcpdump-4.99.5/tests/non-bsd.tests
+FILE: /temp/build_hadfl/tcpdump-4.99.7/tcpdump-4.99.7/tests/non-bsd.tests
     heap-overflow-1                         : passed
-FILE: /tmp/build_pmb/tcpdump-4.99.5/tcpdump-4.99.5/tests/smb.tests
+FILE: /temp/build_hadfl/tcpdump-4.99.7/tcpdump-4.99.7/tests/smb.tests
     eapon1                                  : skipped (ENABLE_SMB not set)
     eapon1-nosmb                            : passed
     eapon1-v                                : skipped (ENABLE_SMB not set)
@@ -626,7 +650,23 @@ FILE: /tmp/build_pmb/tcpdump-4.99.5/tcpdump-4.99.5/tests/smb.tests
     smb_data_print-oobr-nosmb               : passed
     smb_data_print-segv                     : skipped (ENABLE_SMB not set)
     smb_data_print-segv-nosmb               : passed
+FILE: /temp/build_hadfl/tcpdump-4.99.7/tcpdump-4.99.7/tests/time.tests
+    time_2038                               : passed
+    time_2038_max                           : passed
+    time_2038_overflow                      : passed
+    time_2039                               : passed
+    time_2106                               : passed
+    time_2106_max                           : passed
+    time_2106_overflow                      : passed
+    time_2107                               : passed
+    time_2106_overflow-tt                   : passed
+    time_2107-tt                            : passed
+    lspping-fec-ldp-v                       : passed
+    lspping-fec-ldp-vv                      : passed
+    lspping-fec-rsvp-v                      : passed
+    lspping-fec-rsvp-vv                     : passed
+    ntp-v                                   : passed
 ------------------------------------------------
   11 tests skipped
    0 tests failed
- 605 tests passed
+ 642 tests passed

@@ -18,7 +18,7 @@
 
 PROG=php
 PKG=ooce/application/php-84
-VER=8.4.28
+VER=8.4.29
 SUMMARY="PHP 8.4"
 DESC="A popular general-purpose scripting language"
 
@@ -75,6 +75,7 @@ CONFIGURE_OPTS[amd64]="
     --sysconfdir=$CONFPATH
     --localstatedir=$VARPATH
     --with-config-file-path=$CONFPATH
+    --with-config-file-scan-dir=$CONFPATH/conf.d
 
     --disable-libgcc
     --with-iconv

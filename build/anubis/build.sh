@@ -19,7 +19,7 @@
 PROG=anubis
 PKG=ooce/application/anubis
 GITHUBORG=TecharoHQ
-VER=1.25.0
+VER=1.29.0
 SUMMARY="$PROG HTTP defence proxy"
 DESC="$PROG weighs the soul of incoming HTTP requests to stop bots"
 
@@ -28,6 +28,9 @@ PREFIX+=/$PROG
 
 set_arch 64
 set_gover
+
+# the build expects GNU compatible core utils
+export PATH=$GNUBIN:$PATH
 
 XFORM_ARGS="
     -DPREFIX=${PREFIX#/}

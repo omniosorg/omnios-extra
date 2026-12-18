@@ -17,7 +17,7 @@
 . ../../lib/build.sh
 
 PROG=LibRaw
-VER=0.22.2
+VER=0.22.3
 PKG=ooce/library/libraw
 SUMMARY="$PROG"
 DESC="The LibRaw library provides a simple and unified interface for "

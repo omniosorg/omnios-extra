@@ -9,9 +9,11 @@
 # http://www.illumos.org/license/CDDL.
 #
 
-# Copyright 2020 OmniOS Community Edition (OmniOSce) Association.
+# Copyright 2026 OmniOS Community Edition (OmniOSce) Association.
 
 <include mediated-binlink.mog>
+
+dir group=bin mode=0755 owner=root path=etc/$(PREFIX)/conf.d
 
 # Mediated man pages
 <transform file path=$(PREFIX)/$(PROG)/man/(man\d)/(.*) -> emit \

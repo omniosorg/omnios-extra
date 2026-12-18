@@ -12,19 +12,20 @@
 # http://www.illumos.org/license/CDDL.
 # }}}
 
-# Copyright 2020 OmniOS Community Edition (OmniOSce) Association.
+# Copyright 2026 OmniOS Community Edition (OmniOSce) Association.
 
 . ../../lib/build.sh
 
 PROG=fcgiwrap
-VER=1.1.0
+VER=1.1.1
 PKG=ooce/application/fcgiwrap
 SUMMARY="Simple FastCGI wrapper for CGI scripts"
-DESC="fcgiwrap is a simple server for running CGI applications \
-over FastCGI. It hopes to provide clean CGI support to Nginx \
-(and other web servers that may need it)."
+DESC="fcgiwrap is a simple server for running CGI applications "
+DESC+="over FastCGI. It hopes to provide clean CGI support to Nginx "
+DESC+="(and other web servers that may need it)."
 
 set_arch 64
+test_relver '>=' 151061 && set_clangver
 
 XFORM_ARGS="
     -DPREFIX=${PREFIX#/}
@@ -47,12 +48,13 @@ CONFIGURE_OPTS="
 
 # configure does not properly use pkg-config for these.
 CFLAGS+=" -I$PREFIX/include"
-LDFLAGS[amd64]+=" -L$PREFIX/lib/amd64 -R$PREFIX/lib/amd64 -lsocket"
+LDFLAGS[amd64]+=" -L$PREFIX/${LIBDIRS[amd64]} -Wl,-R$PREFIX/${LIBDIRS[amd64]}"
+LDFLAGS[amd64]+=" -lsocket"
 
 extract_licence() {
     logmsg "-- extracting licence"
     pushd $TMPDIR/$BUILDDIR > /dev/null
-    sed '/^$/q' < $PROG.c > LICENCE
+    $SED '/^$/q' < $PROG.c > LICENCE
     popd > /dev/null
 }
 
@@ -60,10 +62,8 @@ init
 download_source $PROG $VER
 extract_licence
 patch_source
-run_autoreconf -i
-prep_build
+prep_build autoconf -autoreconf
 build
-strip_install
 install_smf application $PROG.xml
 make_package
 clean_up

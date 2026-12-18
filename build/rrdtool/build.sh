@@ -12,12 +12,12 @@
 # http://www.illumos.org/license/CDDL.
 # }}}
 
-# Copyright 2024 OmniOS Community Edition (OmniOSce) Association.
+# Copyright 2026 OmniOS Community Edition (OmniOSce) Association.
 
 . ../../lib/build.sh
 
 PROG=rrdtool
-VER=1.9.0
+VER=1.11.0
 PKG=ooce/database/rrdtool
 SUMMARY="Round-Robin Database Tool"
 DESC="High performance data logging and graphing system for time series data."
@@ -25,7 +25,7 @@ DESC="High performance data logging and graphing system for time series data."
 OPREFIX=$PREFIX
 PREFIX+="/$PROG"
 
-set_arch 64
+forgo_isaexec
 
 XFORM_ARGS="
     -DPREFIX=${PREFIX#/}
@@ -38,21 +38,27 @@ CONFIGURE_OPTS="
     --with-rrd-default-font=LiberationMono-Regular
     --disable-ruby
 "
+CONFIGURE_OPTS[i386]+="
+    --disable-perl
+    --disable-python
+"
 CONFIGURE_OPTS[amd64]+="
-    --libdir=$PREFIX/lib
     --with-tcllib=$OPREFIX/tcl/lib
 "
 
-LDFLAGS[amd64]+=" -R$OPREFIX/lib/amd64"
-
 export PYTHON
+
+pre_configure() {
+    typeset arch=$1
+
+    LDFLAGS[$arch]+=" -Wl,-R$OPREFIX/${LIBDIRS[$arch]}"
+}
 
 init
 download_source $PROG $PROG $VER
 patch_source
 prep_build
 build
-strip_install
 make_package
 clean_up
 

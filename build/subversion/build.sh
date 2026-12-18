@@ -12,12 +12,12 @@
 # http://www.illumos.org/license/CDDL.
 # }}}
 
-# Copyright 2024 OmniOS Community Edition (OmniOSce) Association.
+# Copyright 2026 OmniOS Community Edition (OmniOSce) Association.
 
 . ../../lib/build.sh
 
 PROG=subversion
-VER=1.14.4
+VER=1.15.0
 PKG=ooce/developer/subversion
 SUMMARY="Subversion is an open source version control system"
 DESC="Subversion is a version control system designed to be \
@@ -71,7 +71,6 @@ download_source $PROG $PROG $VER
 patch_source
 prep_build
 build
-strip_install
 install_smf application $PROG.xml
 make_package svn.mog
 

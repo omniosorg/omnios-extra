@@ -12,19 +12,19 @@
 # http://www.illumos.org/license/CDDL.
 # }}}
 
-# Copyright 2025 OmniOS Community Edition (OmniOSce) Association.
+# Copyright 2026 OmniOS Community Edition (OmniOSce) Association.
 
 . ../../lib/build.sh
 
 PROG=fcgi2
-VER=2.4.7
+VER=2.4.11
 PKG=ooce/library/fcgi2
 SUMMARY="FactCGI Library"
-DESC="FastCGI.com fcgi2 Development Kit fork from \
-http://repo.or.cz/fcgi2.git + last snapshot"
+DESC="$PROG - protocol for interfacing interactive programs with a web server."
 
-test_relver '>=' 151053 && set_clangver
+set_clangver
 forgo_isaexec
+set_builddir fcgi-$VER
 
 SKIP_LICENCES=OMI
 
@@ -38,11 +38,10 @@ pre_build() {
 }
 
 init
-download_source $PROG $VER
+download_source $PROG fcgi $VER
 patch_source
 prep_build autoconf -autoreconf
 build
-strip_install
 make_package
 clean_up
 

@@ -17,7 +17,7 @@
 . ../../lib/build.sh
 
 PROG=libjpeg-turbo
-VER=3.2.1
+VER=3.2.2
 PKG=ooce/library/libjpeg-turbo
 SUMMARY="libjpeg-turbo"
 DESC="SIMD-accelerated libjpeg-compatible JPEG codec library"
