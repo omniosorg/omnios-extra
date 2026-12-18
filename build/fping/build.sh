@@ -17,14 +17,14 @@
 . ../../lib/build.sh
 
 PROG=fping
-VER=5.5
+VER=5.6
 PKG=ooce/network/fping
 SUMMARY="fping - send ICMP echo probes to network hosts"
 DESC="fping is a program to send ICMP echo probes to network hosts, similar to "
 DESC+="ping, but much better performing when pinging multiple hosts."
 
 set_arch 64
-test_relver '>=' 151053 && set_clangver
+set_clangver
 set_standard XPG6
 
 SKIP_LICENCES=fping
