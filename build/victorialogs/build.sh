@@ -17,7 +17,7 @@
 . ../../lib/build.sh
 
 PROG=victorialogs
-VER=1.50.0
+VER=1.56.0
 PKG=ooce/database/victorialogs
 SUMMARY="VictoriaLogs"
 DESC="A high-performance, lightweight, zero-config, schema-free database "
