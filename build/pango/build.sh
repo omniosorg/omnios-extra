@@ -12,12 +12,12 @@
 # http://www.illumos.org/license/CDDL.
 # }}}
 
-# Copyright 2025 OmniOS Community Edition (OmniOSce) Association.
+# Copyright 2026 OmniOS Community Edition (OmniOSce) Association.
 
 . ../../lib/build.sh
 
 PROG=pango
-VER=1.56.3
+VER=1.59.0
 PKG=ooce/library/pango
 SUMMARY="pango"
 DESC="Pango is a library for laying out and rendering of text"
@@ -25,8 +25,8 @@ DESC="Pango is a library for laying out and rendering of text"
 forgo_isaexec
 
 # Dependencies
-HARFBUZZVER=11.2.1
-FRIBIDIVER=1.0.16
+HARFBUZZVER=15.2.0
+FRIBIDIVER=1.0.18
 
 export CC_FOR_BUILD=/opt/gcc-$DEFAULT_GCC_VER/bin/gcc
 
@@ -107,6 +107,8 @@ build_dependency -meson -multi -merge -noctf harfbuzz harfbuzz-$HARFBUZZVER \
 restore_buildenv
 
 ######################################################################
+
+set_standard XPG6
 
 CONFIGURE_OPTS="
     --prefix=$PREFIX
