@@ -12,12 +12,12 @@
 # http://www.illumos.org/license/CDDL.
 # }}}
 
-# Copyright 2021 OmniOS Community Edition (OmniOSce) Association.
+# Copyright 2026 OmniOS Community Edition (OmniOSce) Association.
 
 . ../../lib/build.sh
 
 PROG=fpc
-VER=3.2.2
+VER=3.2.4
 PKG=ooce/developer/freepascal
 SUMMARY="Free Pascal compiler"
 DESC="Mature, versatile, open source Pascal compiler"
@@ -52,7 +52,7 @@ pre_configure() {
 }
 
 post_install() {
-    logcmd mkdir -p $DESTDIR/etc$PREFIX || logerr "mkdir"
+    logcmd $MKDIR -p $DESTDIR/etc$PREFIX || logerr "mkdir"
     logcmd $DESTDIR$PREFIX/lib/fpc/$VER/samplecfg $PREFIX/lib/fpc/$VER \
         $DESTDIR/etc$PREFIX || logerr "create config failed"
 }
