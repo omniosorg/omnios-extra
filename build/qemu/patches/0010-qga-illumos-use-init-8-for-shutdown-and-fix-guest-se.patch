@@ -1,4 +1,4 @@
-From 012f8118eb141046da075a3242a7091db32f1735 Mon Sep 17 00:00:00 2001
+From 779236b970959c80d8f0c970ba104a245fd2ee12 Mon Sep 17 00:00:00 2001
 From: Andy Fiddaman <illumos@fiddaman.net>
 Date: Tue, 6 Oct 2026 19:25:55 +0100
 Subject: qga: illumos: use init(8) for shutdown and fix
@@ -16,7 +16,7 @@ Use clock_settime() since settimeofday() only has one second resolution.
  1 file changed, 62 insertions(+), 1 deletion(-)
 
 diff --git a/qga/commands-posix.c b/qga/commands-posix.c
-index 64cdf5d06d..0c6088cd54 100644
+index 010ea8ed59..67232e08d9 100644
 --- a/qga/commands-posix.c
 +++ b/qga/commands-posix.c
 @@ -52,6 +52,9 @@
@@ -119,10 +119,10 @@ index 64cdf5d06d..0c6088cd54 100644
 +#endif
 +    }
 +#else
-     /* Now, if user has passed a time to set and the system time is set, we
-      * just need to synchronize the hardware clock. However, if no time was
-      * passed, user is requesting the opposite: set the system time from the
-@@ -336,6 +396,7 @@ void qmp_guest_set_time(bool has_time, int64_t time_ns, Error **errp)
+ #if !defined(CONFIG_LINUX)
+     /*
+      * BSDs (FreeBSD, OpenBSD, NetBSD) and illumos do not have the
+@@ -350,6 +410,7 @@ void qmp_guest_set_time(bool has_time, int64_t time_ns, Error **errp)
          error_propagate(errp, local_err);
          return;
      }
