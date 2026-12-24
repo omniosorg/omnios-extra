@@ -159,7 +159,9 @@ ok - ip6_sin6_len
 ok - ip_name
 ok - ipc_heavy_traffic_deadlock_bug
 ok - ipc_listen_after_write
-ok - ipc_listen_before_write
+not ok - ipc_listen_before_write
+# Assertion failed in test/test-ipc.c on line 704: `r` okay (error: -125)
+# Assertion failed in test/test-ipc.c on line 95: `term_signal` okay (error: 6)
 ok - ipc_send_recv_pipe
 ok - ipc_send_recv_pipe_inprocess
 ok - ipc_send_recv_tcp
@@ -271,6 +273,10 @@ ok - spawn_fails
 ok - spawn_fails_check_for_waitpid_cleanup
 ok - spawn_fs_open
 ok - spawn_ignored_stdio
+ok - spawn_inherit_fd_nonblock
+ok - spawn_inherit_fd_nonblock_fails
+ok - spawn_inherit_stream_nonblock
+ok - spawn_inherit_stream_nonblock_fails
 ok - spawn_inherit_streams
 ok - spawn_preserve_env
 ok - spawn_quoted_path # SKIP Test for Windows
@@ -282,6 +288,7 @@ ok - spawn_setuid_fails
 ok - spawn_setuid_setgid # SKIP It should be run as root user
 ok - spawn_stdin
 ok - spawn_stdio_greater_than_3
+ok - spawn_stdio_high_fd
 ok - spawn_stdio_socket_buffer_size
 ok - spawn_stdout
 ok - spawn_stdout_and_stderr_to_file
@@ -323,7 +330,7 @@ ok - tcp_close_reset_client
 ok - tcp_close_reset_client_after_shutdown
 ok - tcp_close_while_connecting
 ok - tcp_connect6_error_fault
-ok - tcp_connect6_link_local
+ok - tcp_connect6_link_local # SKIP IPv6 link-local traffic not supported
 ok - tcp_connect_error_after_write
 ok - tcp_connect_error_fault
 ok - tcp_connect_timeout
@@ -431,8 +438,8 @@ ok - udp_mmsg_single_drain_cb
 ok - udp_mmsg_small_buf
 ok - udp_multicast_interface
 ok - udp_multicast_interface6
-not ok - udp_multicast_join
-ok - udp_multicast_join6
+ok - udp_multicast_join
+ok - udp_multicast_join6 # SKIP No external IPv6 interface available
 ok - udp_multicast_ttl
 ok - udp_no_autobind
 ok - udp_open
