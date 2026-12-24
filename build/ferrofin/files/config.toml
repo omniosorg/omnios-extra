@@ -1,0 +1,8 @@
+# https://github.com/mangoleaf/ferrofin/blob/main/docs/CONFIG.md
+
+data_dir = "/var/opt/ooce/ferrofin"
+web_dir = "/opt/ooce/jellyfin-web"
+ffmpeg_path = "/opt/ooce/ffmpeg/bin/ffmpeg"
+ffprobe_path = "/opt/ooce/ffmpeg/bin/ffprobe"
+bind_addr = "0.0.0.0"
+port = 8096
