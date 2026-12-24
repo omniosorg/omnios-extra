@@ -1,0 +1,246 @@
+From ae3860b718d8fa88f72258e1e7634fc859e9930e Mon Sep 17 00:00:00 2001
+From: Peter Steinberger <steipete@gmail.com>
+Date: Tue, 22 Sep 2026 14:40:04 -0700
+Subject: [PATCH] fix(unix): preserve parent fds during spawn remapping
+
+---
+ src/unix/process.c | 39 ++++++++++++++++++++++++++----------
+ test/run-tests.c   |  7 ++++---
+ test/test-list.h   |  4 ++++
+ test/test-spawn.c  | 50 ++++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 86 insertions(+), 14 deletions(-)
+
+diff --git a/src/unix/process.c b/src/unix/process.c
+index 5d8d6fa2b66..d4abd96109c 100644
+--- a/src/unix/process.c
++++ b/src/unix/process.c
+@@ -610,11 +610,14 @@ static int uv__spawn_set_posix_spawn_file_actions(
+     const uv_process_options_t* options,
+     int stdio_count,
+     int (*pipes)[2]) {
++  int child_fds_storage[8];
++  int* child_fds;
+   int fd;
+   int fd2;
+   int use_fd;
+   int err;
+ 
++  child_fds = child_fds_storage;
+   err = posix_spawn_file_actions_init(actions);
+   if (err != 0) {
+     /* If initialization fails, no need to de-init, just return */
+@@ -633,14 +636,25 @@ static int uv__spawn_set_posix_spawn_file_actions(
+       goto error;
+   }
+ 
+-  /* Do not return ENOSYS after this point, as we may mutate pipes. */
++  if (stdio_count > (int) ARRAY_SIZE(child_fds_storage)) {
++    child_fds = uv__malloc(stdio_count * sizeof(*child_fds));
++    if (child_fds == NULL) {
++      err = ENOMEM;
++      goto error;
++    }
++  }
++
++  /* File actions only remap descriptors in the child. Keep the parent's
++   * descriptors intact for stream setup and cleanup. */
++  for (fd = 0; fd < stdio_count; fd++)
++    child_fds[fd] = pipes[fd][1];
+ 
+   /* First duplicate low numbered fds, since it's not safe to duplicate them,
+    * they could get replaced. Example: swapping stdout and stderr; without
+    * this fd 2 (stderr) would be duplicated into fd 1, thus making both
+    * stdout and stderr go to the same fd, which was not the intention. */
+   for (fd = 0; fd < stdio_count; fd++) {
+-    use_fd = pipes[fd][1];
++    use_fd = child_fds[fd];
+ #if defined(__APPLE__) || defined(__linux__)
+     if (use_fd < 0 || use_fd >= fd)
+       continue;
+@@ -656,24 +670,24 @@ static int uv__spawn_set_posix_spawn_file_actions(
+       /* If we were not setting POSIX_SPAWN_CLOEXEC_DEFAULT, we would need to
+        * also consider whether fcntl(fd, F_GETFD) returned without the
+        * FD_CLOEXEC flag set. */
+-      if (pipes[fd2][1] == use_fd) {
++      if (child_fds[fd2] == use_fd) {
+         use_fd++;
+         fd2 = 0;
+       }
+     }
+     err = posix_spawn_file_actions_adddup2(
+       actions,
+-      pipes[fd][1],
++      child_fds[fd],
+       use_fd);
+     assert(err != ENOSYS);
+     if (err != 0)
+       goto error;
+-    pipes[fd][1] = use_fd;
++    child_fds[fd] = use_fd;
+   }
+ 
+   /* Second, move the descriptors into their respective places */
+   for (fd = 0; fd < stdio_count; fd++) {
+-    use_fd = pipes[fd][1];
++    use_fd = child_fds[fd];
+     if (use_fd < 0) {
+       if (fd >= 3)
+         continue;
+@@ -702,20 +716,20 @@ static int uv__spawn_set_posix_spawn_file_actions(
+     if (err != 0)
+       goto error;
+ 
+-    /* Make sure the fd is marked as non-blocking (state shared between child
++    /* Make sure the fd is marked as blocking (state shared between child
+      * and parent). */
+-    uv__nonblock_fcntl(use_fd, 0);
++    uv__nonblock_fcntl(pipes[fd][1], 0);
+   }
+ 
+   /* Finally, close all the superfluous descriptors */
+   for (fd = 0; fd < stdio_count; fd++) {
+-    use_fd = pipes[fd][1];
++    use_fd = child_fds[fd];
+     if (use_fd < stdio_count)
+       continue;
+ 
+     /* Check if we already closed this. */
+     for (fd2 = 0; fd2 < fd; fd2++) {
+-      if (pipes[fd2][1] == use_fd)
++      if (child_fds[fd2] == use_fd)
+           break;
+     }
+     if (fd2 < fd)
+@@ -727,9 +741,13 @@ static int uv__spawn_set_posix_spawn_file_actions(
+       goto error;
+   }
+ 
++  if (child_fds != child_fds_storage)
++    uv__free(child_fds);
+   return 0;
+ 
+ error:
++  if (child_fds != child_fds_storage)
++    uv__free(child_fds);
+   (void) posix_spawn_file_actions_destroy(actions);
+   return err;
+ }
+@@ -862,7 +880,6 @@ static int uv__spawn_and_init_child_posix_spawn(
+   if (err != 0)
+     goto error;
+ 
+-  /* This may mutate pipes. */
+   err = uv__spawn_set_posix_spawn_file_actions(&actions,
+                                                options,
+                                                stdio_count,
+diff --git a/test/run-tests.c b/test/run-tests.c
+index 4b0c961eaa6..91de4df5da2 100644
+--- a/test/run-tests.c
++++ b/test/run-tests.c
+@@ -160,19 +160,20 @@ static int maybe_run_test(int argc, char **argv) {
+ 
+   if (strcmp(argv[1], "spawn_helper5") == 0) {
+     const char out[] = "fourth stdio!\n";
++    int fd = argc > 2 ? atoi(argv[2]) : 3;
+     notify_parent_process();
+     {
+ #ifdef _WIN32
+       DWORD bytes;
+-      WriteFile((HANDLE) _get_osfhandle(3), out, sizeof(out) - 1, &bytes, NULL);
++      WriteFile((HANDLE) _get_osfhandle(fd), out, sizeof(out) - 1, &bytes, NULL);
+ #else
+       ssize_t r;
+ 
+       do
+-        r = write(3, out, sizeof(out) - 1);
++        r = write(fd, out, sizeof(out) - 1);
+       while (r == -1 && errno == EINTR);
+ 
+-      fsync(3);
++      fsync(fd);
+ #endif
+     }
+     return 1;
+diff --git a/test/test-list.h b/test/test-list.h
+index e816175d6ab..c851181ccd3 100644
+--- a/test/test-list.h
++++ b/test/test-list.h
+@@ -349,6 +349,7 @@ TEST_DECLARE   (spawn_stdout)
+ TEST_DECLARE   (spawn_stdin)
+ TEST_DECLARE   (spawn_stdio_socket_buffer_size)
+ TEST_DECLARE   (spawn_stdio_greater_than_3)
++TEST_DECLARE   (spawn_stdio_high_fd)
+ TEST_DECLARE   (spawn_ignored_stdio)
+ TEST_DECLARE   (spawn_and_kill)
+ TEST_DECLARE   (spawn_detached)
+@@ -1071,6 +1072,9 @@ TASK_LIST_START
+   TEST_ENTRY  (spawn_stdio_socket_buffer_size)
+ #endif
+   TEST_ENTRY  (spawn_stdio_greater_than_3)
++#ifndef _WIN32
++  TEST_ENTRY  (spawn_stdio_high_fd)
++#endif
+   TEST_ENTRY  (spawn_ignored_stdio)
+   TEST_ENTRY  (spawn_and_kill)
+   TEST_ENTRY  (spawn_detached)
+diff --git a/test/test-spawn.c b/test/test-spawn.c
+index 9411551624e..30352c88d21 100644
+--- a/test/test-spawn.c
++++ b/test/test-spawn.c
+@@ -753,6 +753,56 @@ TEST_IMPL(spawn_stdio_greater_than_3) {
+ }
+ 
+ 
++#ifndef _WIN32
++TEST_IMPL(spawn_stdio_high_fd) {
++  uv_stdio_container_t* stdio;
++  uv_pipe_t pipe;
++  char fd_arg[32];
++  int sentinel;
++  int flags;
++  int fd;
++
++  init_process_options("spawn_helper5", exit_cb);
++  ASSERT_OK(uv_pipe_init(uv_default_loop(), &pipe, 0));
++
++  fd = open("/dev/null", O_RDONLY | O_NONBLOCK);
++  ASSERT_GE(fd, 0);
++  sentinel = fcntl(fd, F_DUPFD, 64);
++  ASSERT_GE(sentinel, 64);
++  ASSERT_OK(close(fd));
++  flags = fcntl(sentinel, F_GETFL);
++  ASSERT_GE(flags, 0);
++
++  stdio = calloc(sentinel, sizeof(*stdio));
++  ASSERT_NOT_NULL(stdio);
++  stdio[sentinel - 1].flags = UV_CREATE_PIPE | UV_WRITABLE_PIPE;
++  stdio[sentinel - 1].data.stream = (uv_stream_t*) &pipe;
++  options.stdio = stdio;
++  options.stdio_count = sentinel;
++  snprintf(fd_arg, sizeof(fd_arg), "%d", sentinel - 1);
++  args[2] = fd_arg;
++  args[3] = "ignored";
++
++  /* The child must move the low pipe fd aside before mapping it to the high
++   * stdio slot. That temporary child fd must not affect the parent. */
++  ASSERT_OK(uv_spawn(uv_default_loop(), &process, &options));
++  ASSERT_EQ(flags, fcntl(sentinel, F_GETFL));
++  ASSERT_OK(close(sentinel));
++  free(stdio);
++
++  /* EOF also proves that the parent closed its copy of the child endpoint. */
++  ASSERT_OK(uv_read_start((uv_stream_t*) &pipe, on_alloc, on_read));
++  ASSERT_OK(uv_run(uv_default_loop(), UV_RUN_DEFAULT));
++  ASSERT_EQ(1, exit_cb_called);
++  ASSERT_EQ(2, close_cb_called);
++  ASSERT_OK(strcmp("fourth stdio!\n", output));
++
++  MAKE_VALGRIND_HAPPY(uv_default_loop());
++  return 0;
++}
++#endif
++
++
+ int spawn_tcp_server_helper(void) {
+   uv_tcp_t tcp;
+   uv_os_sock_t handle;

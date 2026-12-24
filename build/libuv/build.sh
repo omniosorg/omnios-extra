@@ -18,6 +18,7 @@
 
 PROG=libuv
 VER=1.53.0
+DASHREV=1
 PKG=ooce/library/libuv
 SUMMARY=$PROG
 DESC="Multi-platform support library with a focus on asynchronous I/O."
