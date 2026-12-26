@@ -1,0 +1,53 @@
+diff --git a/src/bind_device.rs b/src/bind_device.rs
+index 44e4256..180f83e 100644
+--- a/src/bind_device.rs
++++ b/src/bind_device.rs
+@@ -37,7 +37,7 @@ impl BindDevice {
+         unsafe { std::str::from_utf8_unchecked(self.name.to_bytes()) }
+     }
+ 
+-    #[cfg(target_os = "macos")]
++    #[cfg(any(target_os = "macos", target_os = "illumos", target_os = "solaris"))]
+     pub fn bind_sref(&self, sref: &socket2::Socket, is_v6: bool) -> crate::Result<()> {
+         if is_v6 {
+             sref.bind_device_by_index_v6(Some(self.index))
+@@ -48,7 +48,12 @@ impl BindDevice {
+         }
+     }
+ 
+-    #[cfg(not(any(target_os = "macos", windows)))]
++    #[cfg(not(any(
++        target_os = "macos",
++        target_os = "illumos",
++        target_os = "solaris",
++        windows
++    )))]
+     pub fn bind_sref(&self, sref: &socket2::Socket, _is_v6: bool) -> crate::Result<()> {
+         let name = self.name.as_bytes_with_nul();
+         sref.bind_device(Some(name))
+diff --git a/src/connect.rs b/src/connect.rs
+index 61badbd..2c79f06 100644
+--- a/src/connect.rs
++++ b/src/connect.rs
+@@ -32,7 +32,7 @@ pub async fn tcp_connect<'a>(
+     }
+ 
+     if bind_addr.port() > 0 {
+-        #[cfg(not(windows))]
++        #[cfg(not(any(windows, target_os = "illumos", target_os = "solaris")))]
+         sref.set_reuse_port(true).map_err(Error::ReusePort)?;
+         sref.set_reuse_address(true).map_err(Error::ReuseAddress)?;
+         sref.bind(&bind_addr.into()).map_err(Error::Bind)?;
+diff --git a/src/socket.rs b/src/socket.rs
+index 355416c..377a1f2 100644
+--- a/src/socket.rs
++++ b/src/socket.rs
+@@ -151,7 +151,7 @@ impl MaybeDualstackSocket<Socket> {
+                 .map_err(Error::ReuseAddress)?;
+         }
+ 
+-        #[cfg(not(windows))]
++        #[cfg(not(any(windows, target_os = "illumos", target_os = "solaris")))]
+         if opts.reuseport {
+             socket.set_reuse_port(true).map_err(Error::ReusePort)?;
+             debug!(reuse_port=?socket.reuse_port());

@@ -1,0 +1,13 @@
+diff --git a/src/target/unix/mod.rs b/src/target/unix/mod.rs
+index b6b728d..0939bf8 100644
+--- a/src/target/unix/mod.rs
++++ b/src/target/unix/mod.rs
+@@ -26,7 +26,7 @@ impl NetworkInterfaceConfig for NetworkInterface {
+                 unsafe { (*netifa_addr).sa_family as i32 }
+             };
+ 
+-            let internal = netifa.ifa_flags & IFF_LOOPBACK as u32 != 0;
++            let internal = netifa.ifa_flags as u64 & IFF_LOOPBACK as u64 != 0;
+ 
+             let mut network_interface = match netifa_family {
+                 AF_LINK => {
