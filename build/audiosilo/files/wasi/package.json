@@ -1,0 +1,7 @@
+{
+  "name": "audiosilo-wasi",
+  "private": true,
+  "optionalDependencies": {
+    "@rolldown/binding-wasm32-wasi": "1.2.19"
+  }
+}
