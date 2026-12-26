@@ -1,0 +1,31 @@
+#
+# This file and its contents are supplied under the terms of the
+# Common Development and Distribution License ("CDDL"), version 1.0.
+# You may only use this file in accordance with the terms of version
+# 1.0 of the CDDL.
+#
+# A full copy of the text of the CDDL should have accompanied this
+# source. A copy of the CDDL is also available via the Internet at
+# http://www.illumos.org/license/CDDL.
+
+license LICENSE license=AGPLv3
+
+# No fixed uid/gid: pkg picks free ones in each zone
+group groupname=$(GROUP)
+user ftpuser=false username=$(USER) group=$(GROUP) \
+    gcos-field="Suchi document archive" \
+    home-dir=/var/$(PREFIX) passwd=NP
+
+# Suchi warns when other accounts can reach the archive
+dir path=var/$(PREFIX) owner=$(USER) group=$(GROUP) mode=0700
+
+file files/config.toml path=etc/$(PREFIX)/config.toml \
+    owner=root group=$(GROUP) mode=0640 preserve=renamenew
+
+# pkgsrc zones mount /lib read-only, so the manifest goes to /var/svc/manifest
+file files/$(PROG).xml path=var/svc/manifest/ooce/$(PROG).xml \
+    owner=root group=sys mode=0444 \
+    restart_fmri=svc:/system/manifest-import:default
+
+<transform file path=$(PREFIX)/bin/$(PROG)$ -> \
+    set restart_fmri svc:/ooce/network/$(PROG):default>
