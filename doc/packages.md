@@ -2,6 +2,7 @@
 | :------ | :------ | :--- | :--------- |
 | ooce/application/alpine	| 2.26		| https://alpineapp.email/ | [omniosorg](https://github.com/omniosorg)
 | ooce/application/anubis	| 1.29.0	| https://github.com/TecharoHQ/anubis/releases| [omniosorg](https://github.com/omniosorg)
+| ooce/application/audiosilo	| 2.7.16| https://github.com/KodeStar/audiosilo-server/releases | [extrowerk](https://github.com/extrowerk)
 | ooce/application/fcgiwrap	| 1.1.1		| https://github.com/gnosek/fcgiwrap/tags | [omniosorg](https://github.com/omniosorg)
 | ooce/application/gitea	| 28.3.0	| https://github.com/go-gitea/gitea/releases | [omniosorg](https://github.com/omniosorg)
 | ooce/application/gnuplot	| 6.0.6		| https://sourceforge.net/projects/gnuplot/files/gnuplot/ http://www.gnuplot.info/ | [omniosorg](https://github.com/omniosorg)
