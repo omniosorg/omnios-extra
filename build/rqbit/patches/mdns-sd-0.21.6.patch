@@ -1,0 +1,14 @@
+diff --git a/src/service_daemon.rs b/src/service_daemon.rs
+index 6e88603..a9666f5 100644
+--- a/src/service_daemon.rs
++++ b/src/service_daemon.rs
+@@ -950,7 +950,8 @@ fn new_socket(addr: SocketAddr, non_block: bool) -> Result<PktInfoUdpSocket> {
+ 
+     fd.set_reuse_address(true)
+         .map_err(|e| e_fmt!("set ReuseAddr failed: {}", e))?;
+-    #[cfg(unix)]
++    // socket2 (and so socket-pktinfo) has no SO_REUSEPORT on illumos/Solaris.
++    #[cfg(all(unix, not(any(target_os = "illumos", target_os = "solaris"))))]
+     if let Err(e) = fd.set_reuse_port(true) {
+         debug!(
+             "SO_REUSEPORT is not supported, continuing without it: {}",
