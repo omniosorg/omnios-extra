@@ -179,6 +179,7 @@
 | ooce/network/mosquitto	| 2.0.22	| https://mosquitto.org/download/ | [omniosorg](https://github.com/omniosorg)
 | ooce/network/mrtg		| 2.17.10	| https://oss.oetiker.ch/mrtg/pub/?M=D | [omniosorg](https://github.com/omniosorg)
 | ooce/network/mtr		| 0.96		| https://github.com/traviscross/mtr/tags | [omniosorg](https://github.com/omniosorg)
+| ooce/network/nebula	| 1.12.0.5	| https://github.com/extrowerk/nebula/releases | [extrowerk](https://github.com/extrowerk)
 | ooce/network/nicstat		| 1.95		| https://sourceforge.net/projects/nicstat/files/ | [omniosorg](https://github.com/omniosorg)
 | ooce/network/nsd		| 4.15.4	| https://nlnetlabs.nl/downloads/nsd/ | [omniosorg](https://github.com/omniosorg)
 | ooce/network/openldap		| 2.6.16	| https://www.openldap.org/software/download/ | [omniosorg](https://github.com/omniosorg)
