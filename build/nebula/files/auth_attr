@@ -1,0 +1,2 @@
+solaris.smf.manage.nebula:::Manage the Nebula Service::
+solaris.smf.value.nebula:::Change Nebula Service Properties::

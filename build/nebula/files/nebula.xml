@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+<!DOCTYPE service_bundle SYSTEM "/usr/share/lib/xml/dtd/service_bundle.dtd.1">
+<!--
+    This file and its contents are supplied under the terms of the
+    Common Development and Distribution License ("CDDL"), version 1.0.
+    You may only use this file in accordance with the terms of version
+    1.0 of the CDDL.
+
+    A full copy of the text of the CDDL should have accompanied this
+    source. A copy of the CDDL is also available via the Internet at
+    http://www.illumos.org/license/CDDL.
+
+    Copyright 2026 OmniOS Community Edition (OmniOSce) Association.
+-->
+<service_bundle type="manifest" name="$(PROG)">
+    <service name="$(SERVICE)" type="service" version="1">
+        <create_default_instance enabled="false" />
+        <single_instance />
+
+        <dependency name="network"
+                    grouping="require_all"
+                    restart_on="none"
+                    type="service">
+            <service_fmri value="svc:/milestone/network:default" />
+        </dependency>
+        <dependency name="filesystem"
+                    grouping="require_all"
+                    restart_on="none"
+                    type="service">
+            <service_fmri value="svc:/system/filesystem/local:default" />
+        </dependency>
+
+        <!--
+            nebula runs as root, which it needs to open /dev/tun (mode 0600
+            root), with only these privileges on top of the basic set:
+              net_rawaccess  pushing the ip module onto the tun stream
+              sys_ip_config  the interface, its addresses and MTU, routes
+            In a zone that takes an exclusive IP stack. Add net_privaddr to
+            both sets if listen.port is below 1024.
+            The $(GROUP) group is a supplementary group so that nebula can
+            hand the control socket to it (local_api.control.group) without
+            file_chown.
+            The credentials are on the start method, so start/privileges and
+            the other start/* properties can be changed with svccfg. If
+            nebula fails to start for a missing privilege, prefixing
+            start/exec with "/usr/bin/ppriv -D -e" logs every privilege
+            check that fails.
+        -->
+        <exec_method type="method"
+                     name="start"
+                     exec="%{config/exec} -config %{config/file}"
+                     timeout_seconds="60">
+            <method_context security_flags="aslr">
+                <method_credential user="root"
+                                   group="root"
+                                   supp_groups="$(GROUP)"
+                                   privileges="basic,net_rawaccess,sys_ip_config,!proc_info,!proc_session,!file_link_any"
+                                   limit_privileges="basic,net_rawaccess,sys_ip_config,!proc_info,!proc_session,!file_link_any" />
+            </method_context>
+        </exec_method>
+        <exec_method type="method"
+                     name="stop"
+                     exec=":kill"
+                     timeout_seconds="60" />
+        <!-- nebula reloads its configuration on SIGHUP -->
+        <exec_method type="method"
+                     name="refresh"
+                     exec=":kill -HUP"
+                     timeout_seconds="60" />
+
+        <property_group name="startd" type="framework">
+            <propval name="duration" type="astring" value="child" />
+            <propval name="ignore_error" type="astring" value="core,signal" />
+        </property_group>
+
+        <!--
+            Users with the "Nebula Management" profile can enable,
+            disable, restart and refresh the service and change the
+            config properties.
+        -->
+        <property_group name="general" type="framework">
+            <propval name="action_authorization" type="astring"
+                     value="solaris.smf.manage.$(PROG)" />
+            <propval name="value_authorization" type="astring"
+                     value="solaris.smf.manage.$(PROG)" />
+        </property_group>
+
+        <property_group name="config" type="application">
+            <propval name="file" type="astring"
+                     value="/$(CONFIG)/config.yml" />
+            <propval name="exec" type="astring"
+                     value="/$(PREFIX)/bin/$(PROG)" />
+            <propval name="value_authorization" type="astring"
+                     value="solaris.smf.value.$(PROG)" />
+        </property_group>
+
+        <stability value="Evolving" />
+
+        <template>
+            <common_name>
+                <loctext xml:lang="C">Nebula overlay network $(VERSION)</loctext>
+            </common_name>
+            <documentation>
+                <doc_link name="nebula.defined.net"
+                          uri="https://nebula.defined.net/docs/" />
+            </documentation>
+        </template>
+    </service>
+</service_bundle>
