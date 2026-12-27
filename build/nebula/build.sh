@@ -20,15 +20,15 @@ PROG=nebula
 PKG=ooce/network/nebula
 # Upstream release, and the release of the illumos fork built on it
 UPVER=1.12.0
-FORKREL=4
-# The package version: 1.12.0.3 sorts after every fork release of 1.12.0 and
+FORKREL=5
+# The package version: 1.12.0.5 sorts after every fork release of 1.12.0 and
 # before upstream's next release
 VER=$UPVER.$FORKREL
-# The source tarball: git archive of the fork with the Go modules vendored, so
-# the build needs no network. Place it at <mirror>/nebula/ and build with -M.
+# The fork's release tag, cloned from GitHub; its Go modules are fetched
+# during the build
 SRCVER=$UPVER-illumos.$FORKREL
+TAG=v$SRCVER
 BUILDDIR=$PROG-$SRCVER
-set_checksum sha256 bc334b2915fb13b1593024153307c41cace2b97c2243f245c8e5f73371b112fa
 SUMMARY="Nebula"
 DESC="A scalable overlay networking tool with a focus on performance, \
 simplicity and security"
@@ -57,8 +57,7 @@ build() {
 
     export CGO_ENABLED=0
     export GOOS=illumos
-    # Build only from the vendored modules
-    export GOFLAGS=-mod=vendor
+    # Build only from the modules clone_go_source fetched
     export GOPROXY=off
 
     for cmd in nebula nebula-cert; do
@@ -74,7 +73,12 @@ build() {
 init
 # The illumos fork, https://github.com/extrowerk/nebula, until
 # https://github.com/slackhq/nebula/pull/2037 is merged
-download_source $PROG $PROG $SRCVER
+clone_go_source $PROG extrowerk $TAG
+# clone_github_source falls back to the default branch when it cannot check
+# out the tag, so make sure the source is the tag
+[ "`$GIT -C $TMPDIR/$BUILDDIR rev-parse HEAD`" = \
+    "`$GIT -C $TMPDIR/$BUILDDIR rev-parse "refs/tags/$TAG^{commit}"`" ] \
+    || logerr "the source is not $TAG"
 patch_source
 prep_build
 build
