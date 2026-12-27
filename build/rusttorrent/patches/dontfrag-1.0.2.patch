@@ -1,0 +1,13 @@
+diff --git a/src/sys/unix/mod.rs b/src/sys/unix/mod.rs
+index 21c27b1..8d34f50 100644
+--- a/src/sys/unix/mod.rs
++++ b/src/sys/unix/mod.rs
+@@ -25,6 +25,8 @@ cfg_if::cfg_if! {
+         target_os = "dragonfly",
+         target_os = "openbsd",
+         target_os = "netbsd",
++        target_os = "illumos",
++        target_os = "solaris",
+     ))] {
+         mod bsd;
+         pub use self::bsd::*;
