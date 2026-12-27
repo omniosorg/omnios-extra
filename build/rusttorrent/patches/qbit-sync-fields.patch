@@ -1,0 +1,108 @@
+diff --git a/crates/librtbit/src/http_api/handlers/qbit/mod.rs b/crates/librtbit/src/http_api/handlers/qbit/mod.rs
+index d24901c..d29bef7 100644
+--- a/crates/librtbit/src/http_api/handlers/qbit/mod.rs
++++ b/crates/librtbit/src/http_api/handlers/qbit/mod.rs
+@@ -299,6 +299,8 @@ struct QbitTorrentInfo {
+     uploaded: u64,
+     uploaded_session: u64,
+     upspeed: u64,
++    private: bool,
++    popularity: f64,
+ }
+ 
+ #[derive(Serialize)]
+diff --git a/crates/librtbit/src/http_api/handlers/qbit/sync.rs b/crates/librtbit/src/http_api/handlers/qbit/sync.rs
+index 71f2921..f467cfb 100644
+--- a/crates/librtbit/src/http_api/handlers/qbit/sync.rs
++++ b/crates/librtbit/src/http_api/handlers/qbit/sync.rs
+@@ -21,6 +21,19 @@ pub(super) struct QbitServerState {
+     pub(super) refresh_interval: u64,
+     pub(super) free_space_on_disk: u64,
+     pub(super) global_ratio: String,
++    pub(super) alltime_dl: u64,
++    pub(super) alltime_ul: u64,
++    pub(super) total_peer_connections: u64,
++    pub(super) total_wasted_session: u64,
++    // libtorrent disk cache statistics; rtbit has no equivalent, but clients
++    // such as qBitController refuse a reply without them.
++    pub(super) average_time_queue: u64,
++    pub(super) queued_io_jobs: u64,
++    pub(super) read_cache_hits: &'static str,
++    pub(super) read_cache_overload: &'static str,
++    pub(super) total_buffers_size: u64,
++    pub(super) total_queued_size: u64,
++    pub(super) write_cache_overload: &'static str,
+ }
+ 
+ #[derive(Serialize)]
+@@ -111,6 +124,18 @@ pub(super) async fn h_sync_maindata(
+         refresh_interval: 1500,
+         free_space_on_disk: free_space_on_save_volume(api),
+         global_ratio,
++        // Lifetime totals are not persisted, so these are the session's.
++        alltime_dl: downloaded,
++        alltime_ul: uploaded,
++        total_peer_connections: session_stats.peers.live as u64,
++        total_wasted_session: 0,
++        average_time_queue: 0,
++        queued_io_jobs: 0,
++        read_cache_hits: "0",
++        read_cache_overload: "0",
++        total_buffers_size: 0,
++        total_queued_size: 0,
++        write_cache_overload: "0",
+     };
+ 
+     let snapshot = to_json_map(&QbitMainData {
+diff --git a/crates/librtbit/src/http_api/handlers/qbit/torrents.rs b/crates/librtbit/src/http_api/handlers/qbit/torrents.rs
+index e380a73..74ee918 100644
+--- a/crates/librtbit/src/http_api/handlers/qbit/torrents.rs
++++ b/crates/librtbit/src/http_api/handlers/qbit/torrents.rs
+@@ -214,6 +214,11 @@ pub(super) fn build_torrent_info(
+     };
+ 
+     QbitTorrentInfo {
++        private: handle
++            .with_metadata(|m| m.info.info().private)
++            .unwrap_or(false),
++        // Not tracked.
++        popularity: 0.0,
+         added_on,
+         amount_left: stats.total_bytes.saturating_sub(stats.progress_bytes),
+         auto_tmm: handle
+diff --git a/crates/librtbit/src/http_api/handlers/qbit_parity_spec.json b/crates/librtbit/src/http_api/handlers/qbit_parity_spec.json
+index 7d355f3..b457f6c 100644
+--- a/crates/librtbit/src/http_api/handlers/qbit_parity_spec.json
++++ b/crates/librtbit/src/http_api/handlers/qbit_parity_spec.json
+@@ -499,21 +499,8 @@
+         "missing_fields": [
+           "torrents.*.comment",
+           "torrents.*.has_metadata",
+-          "torrents.*.popularity",
+-          "torrents.*.private",
+           "torrents.*.reannounce",
+-          "torrents.*.root_path",
+-          "server_state.alltime_dl",
+-          "server_state.alltime_ul",
+-          "server_state.average_time_queue",
+-          "server_state.queued_io_jobs",
+-          "server_state.read_cache_hits",
+-          "server_state.read_cache_overload",
+-          "server_state.total_buffers_size",
+-          "server_state.total_peer_connections",
+-          "server_state.total_queued_size",
+-          "server_state.total_wasted_session",
+-          "server_state.write_cache_overload"
++          "torrents.*.root_path"
+         ]
+       }
+     },
+@@ -907,8 +894,6 @@
+         "missing_fields": [
+           "*.comment",
+           "*.has_metadata",
+-          "*.popularity",
+-          "*.private",
+           "*.reannounce",
+           "*.root_path"
+         ]
