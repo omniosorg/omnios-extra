@@ -17,7 +17,7 @@
 . ../../lib/build.sh
 
 PROG=ferrofin
-VER=1.6.2
+VER=1.6.3
 PKG=ooce/application/ferrofin
 SUMMARY="$PROG"
 DESC="$PROG - a Jellyfin-compatible media server written in Rust"
