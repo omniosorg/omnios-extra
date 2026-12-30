@@ -1,0 +1,13 @@
+# Suchi settings for svc:/ooce/network/suchi
+# Apply changes with: svcadm restart suchi
+# All options: https://docs.suchi.page/config
+
+# The URL you open in the browser. Cookies and mobile pairing depend on it,
+# so change it before the first start.
+public_url = "http://127.0.0.1:8000"
+
+data_dir = "/var/opt/ooce/suchi"
+listen_addr = ":8000"
+
+# Tesseract packs must be installed: tesseract --list-langs
+ocr_languages = ["eng"]
