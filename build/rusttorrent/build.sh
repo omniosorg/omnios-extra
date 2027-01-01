@@ -19,7 +19,7 @@
 PROG=rusttorrent
 # IPS versions are numeric only, so the beta suffix lives in VERHUMAN
 VER=0.2.0
-VERHUMAN=$VER-beta.11
+VERHUMAN=$VER
 PKG=ooce/application/rusttorrent
 SUMMARY="BitTorrent client and server"
 DESC="A BitTorrent client written in Rust, with a web UI and a "
@@ -87,7 +87,9 @@ append_builddir $PROG
 patch_source
 prep_crates
 prep_build
-build_rust
+# upstream asks for rust 1.101 but builds with 1.100; drop the flag once
+# ooce/developer/rust catches up
+build_rust --ignore-rust-version
 install_rust rtbit
 strip_install
 install_smf ooce $PROG.xml
