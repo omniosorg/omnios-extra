@@ -32,6 +32,7 @@
 | extra		| 55	| nsd
 | extra		| 56	| dnsmasq
 | extra		| 57	| dnscrypt
+| extra		| 58	| authelia
 | illumos	| 60	| xvm
 | extra		| 63	| syncthing
 | extra		| 64	| redis
@@ -102,6 +103,7 @@
 | extra		| 55	| nsd
 | extra		| 56	| dnsmasq
 | extra		| 57	| dnscrypt
+| extra		| 58	| authelia
 | illumos	| 60	| xvm
 | extra		| 63	| syncthing
 | extra		| 64	| redis
