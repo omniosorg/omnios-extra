@@ -1,0 +1,22 @@
+---------------------------
+Authelia Installation Notes
+---------------------------
+
+The service needs a configuration file before it can be enabled:
+
+	/etc/opt/ooce/authelia/configuration.yml
+
+See config.template.yml in the same directory for all of the options.
+The file contains secrets, so restrict it to the service user:
+
+	chgrp authelia /etc/opt/ooce/authelia/configuration.yml
+	chmod 640 /etc/opt/ooce/authelia/configuration.yml
+
+Keep the SQLite database and the users file in /var/opt/ooce/authelia,
+which the service can write to. Then enable the service:
+
+	svcadm enable ooce/network/authelia
+
+Authelia has to be accessed over HTTPS, usually via a reverse proxy.
+
+---------------------------
