@@ -17,7 +17,7 @@
 . ../../lib/build.sh
 
 PROG=spot
-VER=1.21.0
+VER=1.22.0
 PKG=ooce/util/spot
 SUMMARY="Command and script execution tool over SSH"
 DESC="Agentless deployment automation tool that runs commands and scripts \
