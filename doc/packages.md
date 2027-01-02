@@ -269,6 +269,7 @@
 | ooce/util/pass		| 1.7.4		| https://git.zx2c4.com/password-store/refs/ | [omniosorg](https://github.com/omniosorg)
 | ooce/util/rargs		| 0.3.0		| https://github.com/lotabout/rargs/releases | [omniosorg](https://github.com/omniosorg)
 | ooce/util/rlwrap		| 0.46.1	| https://github.com/hanslub42/rlwrap/releases | [r7st](https://github.com/r7st)
+| ooce/util/spot		| 1.22.0	| https://github.com/umputun/spot/releases | [omniosorg](https://github.com/omniosorg)
 | ooce/util/stress-ng		| 0.21.01	| https://github.com/ColinIanKing/stress-ng/tags | [omniosorg](https://github.com/omniosorg)
 | ooce/util/u-boot		| 2026.01	| https://ftp.denx.de/pub/u-boot/ https://github.com/u-boot/u-boot | [omniosorg](https://github.com/omniosorg)
 | ooce/util/uefivars		| 1.0.1		| https://github.com/citrus-it/uefivars/releases | [omniosorg](https://github.com/omniosorg)
