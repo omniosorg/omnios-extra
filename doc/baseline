@@ -2,10 +2,12 @@ extra.omnios ooce/aarch64-build-tools
 extra.omnios ooce/application/alpine
 extra.omnios ooce/application/anubis
 extra.omnios ooce/application/fcgiwrap
+extra.omnios ooce/application/ferrofin
 extra.omnios ooce/application/gitea
 extra.omnios ooce/application/gnuplot
 extra.omnios ooce/application/graphviz
 extra.omnios ooce/application/imagemagick
+extra.omnios ooce/application/jellyfin-web
 extra.omnios ooce/application/links
 extra.omnios ooce/application/listmonk
 extra.omnios ooce/application/mattermost
