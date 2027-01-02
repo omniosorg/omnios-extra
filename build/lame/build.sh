@@ -25,7 +25,7 @@ DESC="A high quality MP3 enocder"
 MPG123VER=1.34.1
 
 forgo_isaexec
-set_clangver
+test_relver '>=' 151058 && set_clangver
 set_standard XPG6
 
 BUILD_DEPENDS_IPS="
