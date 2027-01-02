@@ -31,6 +31,7 @@ PREFIX+=/$PROG
 
 set_arch 64
 test_relver '>=' 151061 && set_clangver
+set_cstandard gnu17
 
 XFORM_ARGS="
     -DOPREFIX=${OPREFIX#/}
