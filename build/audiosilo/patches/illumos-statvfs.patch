@@ -1,0 +1,30 @@
+diff --git a/internal/diskspace/diskspace_solaris.go b/internal/diskspace/diskspace_solaris.go
+new file mode 100644
+index 0000000..d2d6bb6
+--- /dev/null
++++ b/internal/diskspace/diskspace_solaris.go
+@@ -0,0 +1,14 @@
++package diskspace
++
++import "golang.org/x/sys/unix"
++
++// Of reports the size of the filesystem holding path and the space free to the
++// server on it.
++func Of(path string) (total, free uint64, ok bool) {
++	var st unix.Statvfs_t
++	if err := unix.Statvfs(path, &st); err != nil {
++		return 0, 0, false
++	}
++	// statvfs counts blocks in fragment-size units.
++	return st.Blocks * st.Frsize, st.Bavail * st.Frsize, true
++}
+diff --git a/internal/diskspace/diskspace_unix.go b/internal/diskspace/diskspace_unix.go
+index f4c2a25..9637abf 100644
+--- a/internal/diskspace/diskspace_unix.go
++++ b/internal/diskspace/diskspace_unix.go
+@@ -1,4 +1,4 @@
+-//go:build !windows
++//go:build !windows && !solaris
+ 
+ package diskspace
+ 
