@@ -67,6 +67,32 @@ fetch_meta() {
     popd > /dev/null
 }
 
+fetch_player() {
+    pushd $TMPDIR/$BUILDDIR > /dev/null
+
+    # the web player is not part of this source; upstream's release copies it
+    # from a static image published for each version and embeds it
+    typeset img=kodestar/audiosilo-web
+    logmsg "Fetching web player $img:$VER"
+    typeset tok=`$CURL -sf "https://ghcr.io/token?scope=repository:$img:pull" \
+        | sed 's/.*"token":"\([^"]*\)".*/\1/'`
+    typeset layer=`$CURL -sf -H "Authorization: Bearer $tok" \
+        -H "Accept: application/vnd.docker.distribution.manifest.v2+json" \
+        https://ghcr.io/v2/$img/manifests/$VER \
+        | $GNUBIN/grep -o 'sha256:[0-9a-f]*' | tail -1`
+    [ -n "$layer" ] || logerr "web player manifest failed"
+    logcmd $CURL -sfLo player.tgz -H "Authorization: Bearer $tok" \
+        https://ghcr.io/v2/$img/blobs/$layer \
+        || logerr "web player download failed"
+    [ "sha256:`digest -a sha256 player.tgz`" = "$layer" ] \
+        || logerr "web player checksum mismatch"
+    logcmd $TAR -xzf player.tgz --strip-components=1 \
+        -C internal/web/player web \
+        || logerr "web player extract failed"
+
+    popd > /dev/null
+}
+
 build_admin() {
     pushd $TMPDIR/$BUILDDIR/admin-ui > /dev/null
 
@@ -122,7 +148,7 @@ build() {
     pushd $TMPDIR/$BUILDDIR > /dev/null
 
     logmsg "Building 64-bit"
-    logcmd go build -trimpath -o $PROG -ldflags "-s -w \
+    logcmd go build -trimpath -tags embedplayer -o $PROG -ldflags "-s -w \
         -X github.com/kodestar/audiosilo-server/internal/api.Version=$VER" \
         ./cmd/audiosilo || logerr "Build failed"
 
@@ -136,6 +162,7 @@ export GOPATH=$TMPDIR/$BUILDDIR/_deps
 patch_source
 prep_build
 fetch_meta
+fetch_player
 build_admin
 build
 install_go
